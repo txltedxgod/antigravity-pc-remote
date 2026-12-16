@@ -1,5 +1,7 @@
 # Antigravity PC Remote & IDE Bridge 📱⚡
 
+[English](README.md) · [Українська](README.uk.md)
+
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
 [![Android SDK 34](https://img.shields.io/badge/Android-SDK%2034-3DDC84?style=flat&logo=android&logoColor=white)](https://developer.android.com/)
 [![Windows 11](https://img.shields.io/badge/Windows-11%20Win32-0078D4?style=flat&logo=windows&logoColor=white)](https://microsoft.com)
