@@ -411,7 +411,10 @@ def test_secret_gist_beacon_publish_and_fs_protection(tmp_path):
     fake_proc.poll.return_value = 0
     fake_proc.wait.side_effect = lambda: (setattr(tunnel_manager, "_stopping", True), 0)[1]
     url_file = tmp_path / "tunnel_url.txt"
-    with patch.object(tunnel_manager, "URL_CACHE_FILE", url_file), \
+    fake_cloudflared = tmp_path / "cloudflared.exe"
+    fake_cloudflared.write_bytes(b"")
+    with patch.object(tunnel_manager, "CLOUDFLARED_EXE", fake_cloudflared), \
+         patch.object(tunnel_manager, "URL_CACHE_FILE", url_file), \
          patch.object(tunnel_manager, "_tunnel_thread", None), \
          patch.object(tunnel_manager, "_last_published_url", None), \
          patch.object(tunnel_manager, "_last_notified_url", None), \

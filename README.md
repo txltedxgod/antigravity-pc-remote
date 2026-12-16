@@ -1,5 +1,7 @@
 # Antigravity PC Remote & IDE Bridge 📱⚡
 
+[English](README.md) · [Українська](README.uk.md)
+
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
 [![Android SDK 34](https://img.shields.io/badge/Android-SDK%2034-3DDC84?style=flat&logo=android&logoColor=white)](https://developer.android.com/)
 [![Windows 11](https://img.shields.io/badge/Windows-11%20Win32-0078D4?style=flat&logo=windows&logoColor=white)](https://microsoft.com)
@@ -80,16 +82,25 @@ Control your PC, manage media and system power, monitor hardware telemetry in re
 
 ## 🚀 Quick Start
 
-### 1. Requirements
-- **Host**: Windows 10/11 with Python 3.10+ (`aiohttp`, `pywin32`).
-- **Client**: Any Android phone (Android 7.0+) or any mobile web browser.
+### 1. Requirements & Installation
+- **Host**: Windows 10/11 with Python 3.10+.
+- **Client**: Any Android phone (Android 7.0+) or any mobile web browser (EN / UK UI with light & dark themes).
+
+Install runtime dependencies:
+```bash
+pip install -r requirements.txt
+```
 
 ### 2. Run the Host Server
+Run the server directly:
 ```bash
-cd server
-python server.py
+python server/server.py
 ```
-Or double-click `Start PC Remote Server.bat` on Windows.
+
+Or launch the 24/7 supervisor watchdog (automatically restarts `server.py` on crashes or hung port):
+```bash
+python server/watchdog.py
+```
 
 ### 3. Connect from Mobile
 - **Instant Web Access**: Open `http://<YOUR_PC_LAN_IP>:8765/` in your phone browser.
@@ -99,13 +110,26 @@ Or double-click `Start PC Remote Server.bat` on Windows.
 
 ## 📦 Building the Android APK
 
-The repository includes a self-contained zero-Gradle build script `build_apk.py` that compiles, dexes, aligns, and signs standalone Android APKs in ~5 seconds using the Android SDK command-line tools:
+The repository includes a self-contained zero-Gradle build script `build_apk.py` that compiles, dexes, aligns, and signs standalone Android APKs using OpenJDK 17 and Android SDK 34 command-line tools (`aapt2`, `d8`, `zipalign`, `apksigner`):
 
 ```bash
 python build_apk.py
 ```
-**Artifacts Generated**:
-- `android/dist/PCRemote.apk` (~95 KB, signed with v2/v3 signatures).
+
+**Notes**:
+- Verify `JAVA_HOME` and `ANDROID_HOME` paths at the top of `build_apk.py` match your local toolchain.
+- `build_apk.py` bundles `mobile_app/` assets into `android/assets/` and optionally embeds tunnel/beacon metadata from `server/tunnel_url.txt` and `server/.tunnel_beacon.json` if present.
+- **Output Artifact**: `android/dist/PCRemote.apk` (signed with v2/v3 signatures).
+
+---
+
+## 🧪 Running Tests
+
+Install development dependencies and run the test suite:
+```bash
+pip install -r requirements-dev.txt
+python -m pytest tests/test_security_and_queue.py
+```
 
 ---
 
