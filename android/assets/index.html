@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#09090b">
   <title>Antigravity PC Remote</title>
   <link rel="icon" type="image/png" href="icon-192.png">
-  <link rel="stylesheet" href="style.css?v=3.0.0">
+  <link rel="stylesheet" href="style.css?v=3.1.0">
 </head>
 <body>
   <!-- Header -->
   <header class="app-header">
     <div class="header-left">
-      <button class="icon-btn" id="btnToggleSidebar" title="Все диалоги" aria-label="Открыть меню диалогов">
+      <button class="icon-btn" id="btnToggleSidebar" title="All conversations" aria-label="Open conversations menu" data-i18n-title="all_conversations" data-i18n-aria="open_conversations_menu">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -20,11 +20,11 @@
         </svg>
       </button>
       <div class="header-brand">
-        <div class="brand-logo" title="Antigravity">
+        <div class="brand-logo" title="Antigravity" style="color: var(--text-main);">
           <!-- Minimalist Antigravity Emblem -->
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2L3 20H8.5L12 12.5L15.5 20H21L12 2Z" fill="#F4F4F5"/>
-            <circle cx="12" cy="16.5" r="2" fill="#A1A1AA"/>
+            <path d="M12 2L3 20H8.5L12 12.5L15.5 20H21L12 2Z" fill="currentColor"/>
+            <circle cx="12" cy="16.5" r="2" fill="var(--text-muted)"/>
           </svg>
         </div>
         <div class="brand-info">
@@ -35,15 +35,34 @@
     </div>
 
     <div class="header-actions">
-      <div class="header-gamemode-pill" id="headerGameModePill" style="display: none;" title="Игровой режим активен: защита от Alt-Tab и фризов">
-        <span>🎮</span>
-        <span id="headerGameModeName">Игра</span>
+      <div class="header-gamemode-pill" id="headerGameModePill" style="display: none;" title="Game Mode active: Alt-Tab and stutter protection" data-i18n-title="game_mode_pill_title">
+        <span id="headerGameModeName" data-i18n="game_label">Game</span>
       </div>
-      <div class="header-battery" id="headerBattery" style="display: none;" title="Батарея ноутбука">
-        <span id="headerBatteryIcon">⚡</span>
+      <div class="header-battery" id="headerBattery" style="display: none;" title="Laptop battery" data-i18n-title="laptop_battery">
+        <span id="headerBatteryIcon">AC</span>
         <span id="headerBatteryVal">--%</span>
       </div>
-      <button class="icon-btn" id="btnSettings" title="Настройки IP" aria-label="Настройки">
+      <div class="lang-switcher" role="group" aria-label="Language" data-i18n-aria="language_label">
+        <button type="button" class="lang-btn active" data-lang-btn="en">EN</button>
+        <button type="button" class="lang-btn" data-lang-btn="uk">UK</button>
+      </div>
+      <button class="icon-btn" id="btnThemeToggle" title="Toggle light/dark theme" aria-label="Toggle theme" data-i18n-title="toggle_theme" data-i18n-aria="toggle_theme">
+        <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+      <button class="icon-btn" id="btnSettings" title="Connection settings" aria-label="Settings" data-i18n-title="connection_settings" data-i18n-aria="settings">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="3"></circle>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -62,14 +81,14 @@
         <div class="banner-content">
           <div class="pulse-ring pulse-offline"></div>
           <div class="banner-texts">
-            <span class="banner-title">ПК не отвечает на запросы</span>
-            <span class="banner-desc" id="offlineDesc">Не в одной сети Wi-Fi или ПК выключен</span>
+            <span class="banner-title" data-i18n="pc_offline_title">PC is not responding</span>
+            <span class="banner-desc" id="offlineDesc" data-i18n="pc_offline_desc">Not on the same Wi-Fi network or PC is powered off</span>
           </div>
         </div>
         <div class="offline-actions">
           <button class="btn btn-secondary-compact" id="btnConnectCloud">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-            <span>Найти через интернет</span>
+            <span data-i18n="find_via_internet">Find via Internet</span>
           </button>
           <button class="btn btn-wake" id="btnWakeOnLan">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
@@ -83,36 +102,36 @@
         <div class="banner-content">
           <div class="pulse-ring" style="background: #F59E0B;"></div>
           <div class="banner-texts">
-            <span class="banner-title" style="color: #FBBF24;">Antigravity на ПК не запущен</span>
-            <span class="banner-desc">Нажми «Запустить» или отправь сообщение — IDE поднимется сама</span>
+            <span class="banner-title" style="color: #FBBF24;" data-i18n="ide_closed_title">Antigravity is not running on PC</span>
+            <span class="banner-desc" data-i18n="ide_closed_desc">Tap Launch or send a message — IDE will start automatically</span>
           </div>
         </div>
         <div class="offline-actions">
-          <button class="btn btn-primary-compact" id="btnBannerLaunchIde" type="button" style="background: #F59E0B; color: #09090B; font-weight: 700;">
-            🚀 Запустить
+          <button class="btn btn-primary-compact" id="btnBannerLaunchIde" type="button" style="background: #F59E0B; color: #09090B; font-weight: 700;" data-i18n="launch_btn">
+            Launch
           </button>
         </div>
       </div>
 
       <!-- Top Chat Controls Bar -->
       <div class="chat-header-bar">
-        <button class="active-conv-pill" id="btnOpenSidebar" title="Открыть историю диалогов">
+        <button class="active-conv-pill" id="btnOpenSidebar" title="Open conversation history" data-i18n-title="open_conv_history">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-          <span class="active-conv-text" id="activeConvTitle">Диалог...</span>
+          <span class="active-conv-text" id="activeConvTitle" data-i18n="conv_loading">Conversation...</span>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--text-muted); flex-shrink: 0;"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </button>
         <div class="chat-header-right">
-          <div class="agent-live-pill" id="agentStatusPill" title="Статус агента" style="display: none;">
+          <div class="agent-live-pill" id="agentStatusPill" title="Agent status" data-i18n-title="agent_status" style="display: none;">
             <span class="pill-dot" id="agentStatusDot"></span>
-            <span class="pill-label" id="agentStatusLabel">Действие...</span>
+            <span class="pill-label" id="agentStatusLabel" data-i18n="agent_action">Working...</span>
           </div>
-          <button class="btn-icon-square" id="btnToggleChatSearch" title="Поиск в переписке">
+          <button class="btn-icon-square" id="btnToggleChatSearch" title="Search in conversation" data-i18n-title="search_in_chat">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
           </button>
-          <button class="btn-icon-square" id="btnNewChat" title="Создать новый диалог">
+          <button class="btn-icon-square" id="btnNewChat" title="Create new conversation" data-i18n-title="create_new_chat">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <line x1="5" y1="12" x2="19" y2="12"></line>
@@ -123,21 +142,21 @@
 
       <!-- In-chat search bar (collapsible) -->
       <div class="chat-search-bar" id="chatSearchBar" style="display: none;">
-        <input type="text" id="chatSearchInput" class="custom-input" placeholder="🔍 Найти в текущем диалоге..." />
+        <input type="text" id="chatSearchInput" class="custom-input" placeholder="Search in current conversation..." data-i18n-placeholder="chat_search_placeholder" />
         <button class="btn-micro" id="btnCloseChatSearch" type="button">✕</button>
       </div>
 
       <!-- Real-time Chat Feed -->
       <div class="chat-feed" id="chatFeed">
         <div class="chat-empty" id="chatEmptyState">
-          <div class="empty-icon-monochrome">
+          <div class="empty-icon-monochrome" style="color: var(--text-main);">
             <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2L3 20H8.5L12 12.5L15.5 20H21L12 2Z" fill="#F4F4F5"/>
-              <circle cx="12" cy="16.5" r="2" fill="#71717A"/>
+              <path d="M12 2L3 20H8.5L12 12.5L15.5 20H21L12 2Z" fill="currentColor"/>
+              <circle cx="12" cy="16.5" r="2" fill="var(--text-muted)"/>
             </svg>
           </div>
-          <div class="empty-title">Чем я могу помочь?</div>
-          <div class="empty-desc">Отправляй запросы, управляй компьютером или прикрепляй скриншоты для анализа.</div>
+          <div class="empty-title" data-i18n="empty_title">How can I help?</div>
+          <div class="empty-desc" data-i18n="empty_desc">Send prompts, control your PC, or attach screenshots for analysis.</div>
         </div>
       </div>
 
@@ -145,11 +164,11 @@
       <div class="agent-activity-banner" id="agentActivityBanner" style="display: none;">
         <div class="activity-left">
           <div class="activity-spinner"></div>
-          <span class="activity-text" id="agentActivityText">Агент обрабатывает запрос...</span>
+          <span class="activity-text" id="agentActivityText" data-i18n="agent_processing">Agent is processing request...</span>
         </div>
-        <button class="btn-stop-execution" id="btnStopExecution" title="Остановить выполнение агента" type="button">
+        <button class="btn-stop-execution" id="btnStopExecution" title="Stop agent execution" data-i18n-title="stop_agent_title" type="button">
           <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="2"></rect></svg>
-          <span>Стоп</span>
+          <span data-i18n="stop_btn">Stop</span>
         </button>
       </div>
 
@@ -159,11 +178,11 @@
         <div class="queued-messages-card" id="queuedMessagesCard" style="display: none;">
           <div class="queued-card-header" id="queuedCardHeader">
             <div class="queued-header-left">
-              <span class="queued-title">В очереди</span>
+              <span class="queued-title" data-i18n="queued_title">Queued</span>
               <span class="queued-count-badge" id="queuedCountBadge">0</span>
-              <span class="queued-subtitle" id="queuedSubtitle">Отправятся после ответа</span>
+              <span class="queued-subtitle" id="queuedSubtitle" data-i18n="queued_subtitle">Will send after reply</span>
             </div>
-            <button class="btn-queue-toggle" id="btnQueueToggle" type="button" title="Свернуть/развернуть очередь" aria-label="Свернуть или развернуть очередь">
+            <button class="btn-queue-toggle" id="btnQueueToggle" type="button" title="Toggle queue" aria-label="Collapse or expand queue" data-i18n-title="toggle_queue" data-i18n-aria="toggle_queue_aria">
               <svg class="queue-chevron-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="6 9 12 15 18 9"></polyline>
               </svg>
@@ -179,37 +198,37 @@
           <div class="custom-macros-scroll" id="customMacrosList">
             <!-- Dynamically populated from localStorage -->
           </div>
-          <button class="btn-add-macro" id="btnAddCustomMacro" title="Добавить свой макрос" type="button">
+          <button class="btn-add-macro" id="btnAddCustomMacro" title="Add custom macro" data-i18n-title="add_macro_title" type="button">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            <span>+ Макрос</span>
+            <span data-i18n="add_macro_btn">Macro</span>
           </button>
         </div>
 
         <!-- Attachment Preview Bar (Screenshot / Image) -->
-        <div class="attachment-preview-dock" id="imagePreviewContainer" style="display: none;" title="Нажми для просмотра во весь экран">
+        <div class="attachment-preview-dock" id="imagePreviewContainer" style="display: none;" title="Tap to view fullscreen" data-i18n-title="tap_fullscreen">
           <div class="attachment-thumb-box">
             <img id="imagePreviewImg" src="" alt="Attached Screenshot">
-            <button class="btn-remove-attachment" id="btnRemoveAttachment" title="Удалить скриншот" type="button">
+            <button class="btn-remove-attachment" id="btnRemoveAttachment" title="Remove screenshot" data-i18n-title="remove_screenshot" type="button">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
             </button>
           </div>
           <div class="attachment-info-box">
             <span class="attachment-name" id="previewFileName">screenshot.png</span>
-            <span class="attachment-hint">Тапни, чтобы открыть во весь экран 🔍</span>
+            <span class="attachment-hint" data-i18n="attachment_hint">Tap to open fullscreen</span>
           </div>
         </div>
 
         <!-- Composer Capsule -->
         <div class="input-composer">
           <!-- File Attach Button -->
-          <button class="btn-attach" id="btnAttach" title="Выбрать скриншот или фото" type="button" aria-label="Прикрепить">
+          <button class="btn-attach" id="btnAttach" title="Choose screenshot or photo" aria-label="Attach" data-i18n-title="attach_title" data-i18n-aria="attach_aria" type="button">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="5" x2="12" y2="19"></line>
               <line x1="5" y1="12" x2="19" y2="12"></line>
             </svg>
           </button>
           <!-- PC Screen Capture Button -->
-          <button class="btn-composer-icon" id="btnCapturePCScreen" title="Сделать снимок экрана ПК" type="button" aria-label="Скриншот ПК">
+          <button class="btn-composer-icon" id="btnCapturePCScreen" title="Capture PC screen" aria-label="PC Screenshot" data-i18n-title="capture_pc_title" data-i18n-aria="capture_pc_aria" type="button">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
               <line x1="8" y1="21" x2="16" y2="21"></line>
@@ -218,10 +237,10 @@
           </button>
           <input type="file" id="imageFileInput" accept="image/*" class="hidden-file-input">
 
-          <textarea id="promptInput" rows="1" placeholder="Спросить Antigravity..." autocomplete="off"></textarea>
+          <textarea id="promptInput" rows="1" placeholder="Ask Antigravity..." autocomplete="off" data-i18n-placeholder="ask_antigravity"></textarea>
 
           <!-- Voice Input Button -->
-          <button class="btn-voice-dock" id="btnVoiceInput" title="Голосовой ввод (диктовка)" type="button" aria-label="Диктовка">
+          <button class="btn-voice-dock" id="btnVoiceInput" title="Voice input (dictation)" aria-label="Dictation" data-i18n-title="voice_title" data-i18n-aria="voice_aria" type="button">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
               <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
@@ -230,7 +249,7 @@
             </svg>
           </button>
 
-          <button class="btn-send-dock" id="btnSendPrompt" title="Отправить сообщение" aria-label="Отправить">
+          <button class="btn-send-dock" id="btnSendPrompt" title="Send message" aria-label="Send" data-i18n-title="send_message" data-i18n-aria="send_aria">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <line x1="12" y1="19" x2="12" y2="5"></line>
               <polyline points="5 12 12 5 19 12"></polyline>
@@ -255,24 +274,24 @@
                 <circle cx="17" cy="13" r="1"></circle>
               </svg>
             </div>
-            <span class="card-heading">Игровой режим (Не мешать игре)</span>
+            <span class="card-heading" data-i18n="game_mode_heading">Game Mode (Do Not Disturb)</span>
           </div>
-          <span class="chip-label" id="gameModeStatusBadge">Авто</span>
+          <span class="chip-label" id="gameModeStatusBadge" data-i18n="gm_auto">Auto</span>
         </div>
 
-        <div id="gameModeDesc" style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px; line-height: 1.4;">
-          Авто-защита: громкость, музыка, яркость, терминал и чат с ИИ работают бесшумно в фоне — без Alt+Tab, кражи фокуса, фризов FPS и случайных тапов по тачпаду.
+        <div id="gameModeDesc" style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px; line-height: 1.4;" data-i18n="gm_desc_default">
+          Auto-protection: volume, media, brightness, terminal, and AI chat run silently in the background without Alt+Tab, focus stealing, FPS drops, or accidental touchpad taps.
         </div>
 
         <div class="btn-grid-3">
           <button class="tactile-btn game-mode-btn active" id="btnGameModeAuto" data-gamemode="auto" type="button">
-            <span>🤖 Авто</span>
+            <span data-i18n="gm_auto">Auto</span>
           </button>
           <button class="tactile-btn game-mode-btn" id="btnGameModeOn" data-gamemode="on" type="button">
-            <span>🎮 Всегда ВКЛ</span>
+            <span data-i18n="gm_always_on">Always ON</span>
           </button>
           <button class="tactile-btn game-mode-btn" id="btnGameModeOff" data-gamemode="off" type="button">
-            <span>⛔ ВЫКЛ</span>
+            <span data-i18n="gm_off">OFF</span>
           </button>
         </div>
       </div>
@@ -286,23 +305,23 @@
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
               </svg>
             </div>
-            <span class="card-heading">План и Лимиты Antigravity</span>
+            <span class="card-heading" data-i18n="quota_heading">Antigravity Plan & Quotas</span>
           </div>
-          <button class="chip-action" id="btnRefreshQuota" type="button" title="Обновить квоты">
+          <button class="chip-action" id="btnRefreshQuota" type="button" title="Refresh quotas" data-i18n-title="refresh_quotas">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
             </svg>
-            <span>Обновить</span>
+            <span data-i18n="refresh_btn">Refresh</span>
           </button>
         </div>
 
         <!-- Plan Header Badge -->
-        <div class="plan-header-box" id="planHeaderBox" style="margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; background: rgba(255,255,255,0.03); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle);">
+        <div class="plan-header-box" id="planHeaderBox" style="margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; background: var(--bg-elevated-subtle); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-subtle);">
           <div style="display: flex; align-items: center; gap: 8px;">
-            <span class="plan-crown-badge" id="planCrownBadge">👑 Google AI Pro</span>
-            <span class="plan-user-email" id="planUserEmail" style="font-size: 12px; color: var(--text-muted);">Загрузка профиля...</span>
+            <span class="plan-crown-badge" id="planCrownBadge">Google AI Pro</span>
+            <span class="plan-user-email" id="planUserEmail" style="font-size: 12px; color: var(--text-muted);" data-i18n="loading_profile">Loading profile...</span>
           </div>
-          <div class="plan-credits-pill" id="planCreditsPill">⚡ 0 AI Credits</div>
+          <div class="plan-credits-pill" id="planCreditsPill">0 AI Credits</div>
         </div>
 
         <!-- Quota Progress Bars Grid -->
@@ -310,42 +329,42 @@
           <!-- Gemini 5-Hour Limit -->
           <div class="quota-item">
             <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
-              <span style="font-weight: 600; color: #FAFAFA;">Gemini · 5-часовой лимит</span>
-              <span id="quotaGemini5hPercent" style="font-weight: 700; color: #10B981;">79% остаток</span>
+              <span style="font-weight: 600; color: var(--text-main);" data-i18n="gemini_5h_label">Gemini · 5-hour limit</span>
+              <span id="quotaGemini5hPercent" style="font-weight: 700; color: #10B981;">--%</span>
             </div>
             <div class="quota-progress-track">
               <div class="quota-progress-bar" id="quotaGemini5hBar" style="width: 79%; background: #10B981;"></div>
             </div>
-            <div style="font-size: 11px; color: var(--text-muted); margin-top: 3px;" id="quotaGemini5hReset">
-              Полный сброс через ~4 ч 20 мин
+            <div style="font-size: 11px; color: var(--text-muted); margin-top: 3px;" id="quotaGemini5hReset" data-i18n="quota_reset_5h_default">
+              Full reset in ~4h 20m
             </div>
           </div>
 
           <!-- Gemini Weekly Limit -->
           <div class="quota-item">
             <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
-              <span style="font-weight: 600; color: #FAFAFA;">Gemini · Недельный лимит</span>
-              <span id="quotaGeminiWeeklyPercent" style="font-weight: 700; color: #EF4444;">17% остаток</span>
+              <span style="font-weight: 600; color: var(--text-main);" data-i18n="gemini_weekly_label">Gemini · Weekly limit</span>
+              <span id="quotaGeminiWeeklyPercent" style="font-weight: 700; color: #EF4444;">--%</span>
             </div>
             <div class="quota-progress-track">
               <div class="quota-progress-bar" id="quotaGeminiWeeklyBar" style="width: 17%; background: #EF4444;"></div>
             </div>
-            <div style="font-size: 11px; color: var(--text-muted); margin-top: 3px;" id="quotaGeminiWeeklyReset">
-              Полный сброс через ~4 дня
+            <div style="font-size: 11px; color: var(--text-muted); margin-top: 3px;" id="quotaGeminiWeeklyReset" data-i18n="quota_reset_weekly_default">
+              Full reset in ~4 days
             </div>
           </div>
 
           <!-- Claude & GPT -->
           <div class="quota-item">
             <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px;">
-              <span style="font-weight: 600; color: #FAFAFA;">Claude & GPT · Квоты</span>
+              <span style="font-weight: 600; color: var(--text-main);" data-i18n="claude_gpt_label">Claude & GPT · Quotas</span>
               <span id="quotaClaudePercent" style="font-weight: 700; color: #10B981;">100% (5h & 7d)</span>
             </div>
             <div class="quota-progress-track">
               <div class="quota-progress-bar" id="quotaClaudeBar" style="width: 100%; background: #10B981;"></div>
             </div>
-            <div style="font-size: 11px; color: var(--text-muted); margin-top: 3px;">
-              Свободно (полный доступ)
+            <div style="font-size: 11px; color: var(--text-muted); margin-top: 3px;" data-i18n="claude_available">
+              Available (full access)
             </div>
           </div>
         </div>
@@ -361,59 +380,59 @@
                 <circle cx="12" cy="7" r="4"></circle>
               </svg>
             </div>
-            <span class="card-heading">Аккаунты Antigravity (Квоты и Лимиты)</span>
+            <span class="card-heading" data-i18n="accounts_heading">Antigravity Accounts (Quotas & Limits)</span>
           </div>
-          <button class="chip-action" id="btnRefreshAccounts" type="button" title="Обновить список аккаунтов">
+          <button class="chip-action" id="btnRefreshAccounts" type="button" title="Refresh accounts list" data-i18n-title="refresh_accounts">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
             </svg>
-            <span>Обновить</span>
+            <span data-i18n="refresh_btn">Refresh</span>
           </button>
         </div>
 
-        <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;">
-          Закончились лимиты? Переключи аккаунт в 1 клик или войди с телефона — Antigravity на ПК сразу подхватит новый профиль без потери данных.
+        <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.4;" data-i18n="accounts_desc">
+          Out of limits? Switch account in 1 tap or sign in from your phone — Antigravity on PC picks up the new profile immediately without data loss.
         </div>
 
         <!-- Saved Accounts List Container -->
         <div class="accounts-vault-list" id="accountsVaultList" style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;">
-          <div style="font-size: 13px; color: var(--text-muted); text-align: center; padding: 12px;">Загрузка аккаунтов...</div>
+          <div style="font-size: 13px; color: var(--text-muted); text-align: center; padding: 12px;" data-i18n="loading_accounts">Loading accounts...</div>
         </div>
 
         <!-- Mid-Task Switch Continuation Toggle -->
-        <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #E4E4E7; margin-bottom: 10px; cursor: pointer; user-select: none;">
+        <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-main); margin-bottom: 10px; cursor: pointer; user-select: none;">
           <input type="checkbox" id="chkAutoContinueOnSwitch" checked style="accent-color: #10B981; width: 15px; height: 15px;">
-          <span>🔄 Автоматически продолжать диалог после смены аккаунта</span>
+          <span data-i18n="auto_continue_switch">Automatically continue conversation after account switch</span>
         </label>
 
         <!-- Action Buttons -->
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <button class="btn btn-primary" id="btnAddGoogleAccount" type="button" style="flex: 1; min-width: 140px; font-size: 13px;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            <span>+ Войти в Google</span>
+            <span data-i18n="sign_in_google">Sign in with Google</span>
           </button>
           <button class="btn btn-secondary" id="btnOpenGoogleOnPc" type="button" style="font-size: 13px;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-            <span>💻 Вход на ПК</span>
+            <span data-i18n="sign_in_on_pc">Sign in on PC</span>
           </button>
-          <button class="btn btn-secondary" id="btnLaunchAntigravity" type="button" style="font-size: 13px; border-color: rgba(16, 185, 129, 0.35); color: #34D399;">
-            <span>🚀 Запустить IDE</span>
+          <button class="btn btn-secondary" id="btnLaunchAntigravity" type="button" style="font-size: 13px; border-color: rgba(16, 185, 129, 0.35); color: #10B981;">
+            <span data-i18n="launch_ide">Launch IDE</span>
           </button>
           <button class="btn btn-secondary" id="btnRestartAntigravity" type="button" style="font-size: 13px;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-            <span>Перезапустить IDE</span>
+            <span data-i18n="restart_ide">Restart IDE</span>
           </button>
         </div>
 
         <!-- Manual OAuth Code Collapsible Box -->
         <div style="margin-top: 10px; border-top: 1px solid var(--border-subtle); padding-top: 10px;">
-          <button class="btn-text-link" id="btnToggleManualCode" type="button" style="font-size: 12px; color: var(--text-muted); background: none; border: none; cursor: pointer; padding: 0;">
-            🔗 Ввести код авторизации вручную (если нет прямого редиректа)
+          <button class="btn-text-link" id="btnToggleManualCode" type="button" style="font-size: 12px; color: var(--text-muted); background: none; border: none; cursor: pointer; padding: 0;" data-i18n="manual_auth_toggle">
+            Enter auth code manually (if direct redirect fails)
           </button>
           <div id="manualCodeBox" style="display: none; margin-top: 8px;">
             <div style="display: flex; gap: 6px;">
-              <input type="text" id="inputManualAuthCode" class="custom-input" placeholder="Вставьте код (4/0A...)" style="flex: 1; font-size: 12px;" />
-              <button class="btn btn-primary-compact" id="btnSubmitManualCode" type="button" style="font-size: 12px;">ОК</button>
+              <input type="text" id="inputManualAuthCode" class="custom-input" placeholder="Paste code (4/0A...)" data-i18n-placeholder="paste_auth_code" style="flex: 1; font-size: 12px;" />
+              <button class="btn btn-primary-compact" id="btnSubmitManualCode" type="button" style="font-size: 12px;" data-i18n="ok_btn">OK</button>
             </div>
           </div>
         </div>
@@ -428,7 +447,7 @@
               <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
             </svg>
           </div>
-          <span class="card-heading">Громкость системы</span>
+          <span class="card-heading" data-i18n="volume_heading">System Volume</span>
         </div>
         <div class="btn-grid-3">
           <button class="tactile-btn" id="btnVolDown">
@@ -464,10 +483,10 @@
               <polygon points="5 3 19 12 5 21 5 3"></polygon>
             </svg>
           </div>
-          <span class="card-heading">Управление медиа</span>
+          <span class="card-heading" data-i18n="media_heading">Media Controls</span>
         </div>
         <div class="media-deck">
-          <button class="media-btn-step" id="btnMediaPrev" title="Предыдущий трек">
+          <button class="media-btn-step" id="btnMediaPrev" title="Previous track" data-i18n-title="prev_track">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polygon points="19 20 9 12 19 4 19 20"></polygon>
               <line x1="5" y1="19" x2="5" y2="5"></line>
@@ -478,7 +497,7 @@
               <polygon points="5 3 19 12 5 21 5 3"></polygon>
             </svg>
           </button>
-          <button class="media-btn-step" id="btnMediaNext" title="Следующий трек">
+          <button class="media-btn-step" id="btnMediaNext" title="Next track" data-i18n-title="next_track">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polygon points="5 4 15 12 5 20 5 4"></polygon>
               <line x1="19" y1="5" x2="19" y2="19"></line>
@@ -496,7 +515,7 @@
               <line x1="12" y1="2" x2="12" y2="12"></line>
             </svg>
           </div>
-          <span class="card-heading">Питание, Экран и Запуск</span>
+          <span class="card-heading" data-i18n="power_heading">Power, Display & Launch</span>
         </div>
         <div class="btn-grid-3">
           <button class="tactile-btn tactile-warn" id="btnLockPc">
@@ -504,7 +523,7 @@
               <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
               <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
             </svg>
-            <span>Блок ПК</span>
+            <span data-i18n="lock_pc">Lock PC</span>
           </button>
           <button class="tactile-btn" id="btnScreenOff">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -513,28 +532,28 @@
               <line x1="12" y1="17" x2="12" y2="21"></line>
               <line x1="2" y1="3" x2="22" y2="17" stroke="#EF4444"></line>
             </svg>
-            <span>Экран выкл</span>
+            <span data-i18n="screen_off">Screen Off</span>
           </button>
           <button class="tactile-btn" id="btnSleepPc">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
-            <span>Сон</span>
+            <span data-i18n="sleep_pc">Sleep</span>
           </button>
         </div>
         <div class="btn-grid-2" style="margin-top: 8px;">
-          <button class="tactile-btn" id="btnControlsWakePc" style="border-color: rgba(16, 185, 129, 0.45); color: #34D399; background: rgba(16, 185, 129, 0.08);">
+          <button class="tactile-btn" id="btnControlsWakePc" style="border-color: rgba(16, 185, 129, 0.45); color: #10B981; background: rgba(16, 185, 129, 0.08);">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
             </svg>
-            <span>Включить ПК (WoL)</span>
+            <span data-i18n="wake_pc">Wake PC (WoL)</span>
           </button>
           <button class="tactile-btn tactile-danger" id="btnShutdownPc">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
               <line x1="12" y1="2" x2="12" y2="12"></line>
             </svg>
-            <span>Выключить ПК</span>
+            <span data-i18n="shutdown_pc">Shut Down PC</span>
           </button>
         </div>
         <div class="btn-grid-2" style="margin-top: 8px;">
@@ -543,7 +562,7 @@
               <polyline points="23 4 23 10 17 10"></polyline>
               <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
             </svg>
-            <span>Перезагрузить ПК</span>
+            <span data-i18n="restart_pc">Restart PC</span>
           </button>
           <button class="tactile-btn" id="btnCancelRestart">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -551,15 +570,15 @@
               <line x1="15" y1="9" x2="9" y2="15"></line>
               <line x1="9" y1="9" x2="15" y2="15"></line>
             </svg>
-            <span>Отмена выкл/ребута</span>
+            <span data-i18n="cancel_shutdown">Cancel Shutdown/Reboot</span>
           </button>
         </div>
         <div style="margin-top: 8px;">
-          <button class="tactile-btn" id="btnControlsLaunchIde" style="width: 100%; border-color: rgba(59, 130, 246, 0.4); color: #60A5FA; background: rgba(59, 130, 246, 0.08);">
+          <button class="tactile-btn" id="btnControlsLaunchIde" style="width: 100%; border-color: rgba(59, 130, 246, 0.4); color: #3B82F6; background: rgba(59, 130, 246, 0.08);">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polygon points="5 3 19 12 5 21 5 3"></polygon>
             </svg>
-            <span id="controlsIdeStatusLabel">🚀 Запустить Antigravity IDE</span>
+            <span id="controlsIdeStatusLabel" data-i18n="launch_antigravity_ide">Launch Antigravity IDE</span>
           </button>
         </div>
         <div style="margin-top: 8px;">
@@ -567,7 +586,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/>
             </svg>
-            <span id="keepAwakeLabel">☕ Антисон (Caffeine): ВКЛ</span>
+            <span id="keepAwakeLabel" data-i18n="keep_awake_on">Caffeine (Keep Awake): ON</span>
           </button>
         </div>
       </div>
@@ -584,21 +603,21 @@
                 <line x1="12" y1="20" x2="12.01" y2="20"></line>
               </svg>
             </div>
-            <span class="card-heading">Сеть, Wi-Fi и Авто-реконнект</span>
+            <span class="card-heading" data-i18n="network_heading">Network, Wi-Fi & Auto-Reconnect</span>
           </div>
-          <button class="chip-action" id="btnRefreshNetworkStatus" type="button" title="Обновить статус сети и Wi-Fi профили">
+          <button class="chip-action" id="btnRefreshNetworkStatus" type="button" title="Refresh network status and Wi-Fi profiles" data-i18n-title="refresh_network_title">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
             </svg>
-            <span>Статус</span>
+            <span data-i18n="status_btn">Status</span>
           </button>
         </div>
 
         <div class="network-status-pill-row">
-          <span class="network-status-badge" id="networkCardBadge">🟢 Проверка сети...</span>
-          <span class="network-status-meta" id="networkTunnelBadge">Туннель: —</span>
+          <span class="network-status-badge" id="networkCardBadge" data-i18n="checking_network">Checking network...</span>
+          <span class="network-status-meta" id="networkTunnelBadge" data-i18n="tunnel_unknown">Tunnel: —</span>
         </div>
-        <div class="network-event-log" id="networkEventLine">Network Guard: мониторинг 24/7 активен</div>
+        <div class="network-event-log" id="networkEventLine" data-i18n="network_guard_default">Network Guard: 24/7 monitoring active</div>
 
         <button class="tactile-btn tactile-network" id="btnReconnectNetwork" type="button" style="width: 100%; margin-top: 8px;">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -606,24 +625,24 @@
             <path d="M1 20v-6h6"></path>
             <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
           </svg>
-          <span>🔄 Переподключить интернет (Wi-Fi + Туннель)</span>
+          <span data-i18n="reconnect_network">Reconnect Internet (Wi-Fi + Tunnel)</span>
         </button>
 
         <div class="search-input-row" style="margin-top: 8px;">
-          <select id="wifiProfileSelect" class="custom-input" aria-label="Wi-Fi профиль на ноуте">
-            <option value="">Загрузка Wi-Fi профилей...</option>
+          <select id="wifiProfileSelect" class="custom-input" aria-label="PC Wi-Fi profile" data-i18n-aria="wifi_profile_aria">
+            <option value="" data-i18n="loading_wifi">Loading Wi-Fi profiles...</option>
           </select>
           <button class="btn btn-secondary-compact" id="btnSwitchWifi" type="button">
-            <span>Сменить Wi-Fi</span>
+            <span data-i18n="switch_wifi">Switch Wi-Fi</span>
           </button>
         </div>
 
         <div class="btn-grid-2" style="margin-top: 8px;">
           <button class="tactile-btn" id="btnRestartTunnel" type="button">
-            <span>🚇 Рестарт Cloudflare</span>
+            <span data-i18n="restart_cloudflare">Restart Cloudflare</span>
           </button>
           <button class="tactile-btn tactile-guard active" id="btnToggleAutoGuard" type="button">
-            <span id="autoGuardLabel">🛡️ Авто-реконнект: ВКЛ</span>
+            <span id="autoGuardLabel" data-i18n="autoguard_on">Auto-Reconnect: ON</span>
           </button>
         </div>
       </div>
@@ -638,34 +657,34 @@
                 <line x1="12" y1="6" x2="12" y2="10"></line>
               </svg>
             </div>
-            <span class="card-heading">Виртуальный тачпад и мышь ПК</span>
+            <span class="card-heading" data-i18n="trackpad_heading">Virtual Trackpad & PC Mouse</span>
           </div>
-          <span class="chip-label" id="trackpadStatus">Веди пальцем</span>
+          <span class="chip-label" id="trackpadStatus" data-i18n="trackpad_status">Swipe to move</span>
         </div>
 
-        <label style="display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: #A1A1AA; margin-bottom: 8px; cursor: pointer; user-select: none;">
+        <label style="display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--text-secondary); margin-bottom: 8px; cursor: pointer; user-select: none;">
           <input type="checkbox" id="chkForceInputInGame" style="accent-color: #A855F7; width: 14px; height: 14px;">
-          <span>🔓 Разрешить мышь и ввод поверх Игрового режима</span>
+          <span data-i18n="force_input_game">Allow mouse & typing over Game Mode</span>
         </label>
 
         <div class="trackpad-surface" id="trackpadSurface">
           <div class="trackpad-hint">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#71717A" stroke-width="1.8">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path d="M12 2v20M2 12h20"></path>
             </svg>
-            <span>Веди пальцем для перемещения курсора мыши</span>
+            <span data-i18n="trackpad_hint">Swipe to move mouse cursor</span>
           </div>
         </div>
 
         <div class="btn-grid-3" style="margin-top: 8px;">
           <button class="tactile-btn" id="btnMouseLeft" type="button">
-            <span>Левый клик</span>
+            <span data-i18n="mouse_left">Left Click</span>
           </button>
           <button class="tactile-btn" id="btnMouseDouble" type="button">
-            <span>2x Клик</span>
+            <span data-i18n="mouse_double">2x Click</span>
           </button>
           <button class="tactile-btn" id="btnMouseRight" type="button">
-            <span>Правый клик</span>
+            <span data-i18n="mouse_right">Right Click</span>
           </button>
         </div>
 
@@ -682,9 +701,9 @@
 
         <!-- Direct Remote Typing Input -->
         <div class="search-input-row" style="margin-top: 8px;">
-          <input type="text" id="directTypeInput" class="custom-input" placeholder="Напечатать текст в активное окно..." />
+          <input type="text" id="directTypeInput" class="custom-input" placeholder="Type text into active window..." data-i18n-placeholder="direct_type_placeholder" />
           <button class="btn btn-primary-compact" id="btnDirectType" type="button">
-            <span>Ввод</span>
+            <span data-i18n="type_btn">Type</span>
           </button>
         </div>
       </div>
@@ -699,9 +718,9 @@
                 <line x1="12" y1="19" x2="20" y2="19"></line>
               </svg>
             </div>
-            <span class="card-heading">Терминал ноутбука (PowerShell)</span>
+            <span class="card-heading" data-i18n="terminal_heading">PC Terminal (PowerShell)</span>
           </div>
-          <span class="chip-label" id="cmdStatusBadge" style="display: none;">Выполняется...</span>
+          <span class="chip-label" id="cmdStatusBadge" style="display: none;" data-i18n="running_status">Running...</span>
         </div>
 
         <!-- Quick Terminal Presets -->
@@ -715,17 +734,17 @@
         </div>
 
         <div class="search-input-row" style="margin-bottom: 8px;">
-          <input type="text" id="cmdInput" class="custom-input mono-font" placeholder="Команда: ipconfig, get-process, tasklist..." />
+          <input type="text" id="cmdInput" class="custom-input mono-font" placeholder="Command: ipconfig, get-process, tasklist..." data-i18n-placeholder="cmd_placeholder" />
           <button class="btn btn-primary-compact" id="btnRunCmd" type="button">
-            <span>Запуск</span>
+            <span data-i18n="run_btn">Run</span>
           </button>
         </div>
         <div id="cmdOutputWrapper" style="display: none;">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-            <span style="font-size: 10px; color: #A1A1AA; font-family: monospace;">ВЫВОД КОМАНДЫ</span>
+            <span style="font-size: 10px; color: var(--text-secondary); font-family: monospace;" data-i18n="cmd_output_label">COMMAND OUTPUT</span>
             <div style="display: flex; gap: 6px;">
-              <button class="btn-micro" id="btnCopyCmdOutput" type="button">Скопировать</button>
-              <button class="btn-micro" id="btnClearCmdOutput" type="button">Очистить</button>
+              <button class="btn-micro" id="btnCopyCmdOutput" type="button" data-i18n="copy_btn">Copy</button>
+              <button class="btn-micro" id="btnClearCmdOutput" type="button" data-i18n="clear_btn">Clear</button>
             </div>
           </div>
           <pre class="cmd-console-output" id="cmdOutput"></pre>
@@ -741,17 +760,17 @@
                 <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
               </svg>
             </div>
-            <span class="card-heading">Диспетчер процессов (Топ по RAM)</span>
+            <span class="card-heading" data-i18n="process_heading">Process Manager (Top by RAM)</span>
           </div>
-          <button class="chip-action" id="btnRefreshProcesses" title="Обновить процессы">
+          <button class="chip-action" id="btnRefreshProcesses" title="Refresh processes" data-i18n-title="refresh_processes">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
             </svg>
-            <span>Обновить</span>
+            <span data-i18n="refresh_btn">Refresh</span>
           </button>
         </div>
         <div class="process-list" id="processList">
-          <div class="loading-state-text">Загрузка процессов...</div>
+          <div class="loading-state-text" data-i18n="loading_processes">Loading processes...</div>
         </div>
       </div>
 
@@ -764,12 +783,12 @@
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
           </div>
-          <span class="card-heading">Открыть сайт или поиск на ПК</span>
+          <span class="card-heading" data-i18n="browser_heading">Open Website or Search on PC</span>
         </div>
         <div class="search-input-row">
-          <input type="text" id="webSearchInput" class="custom-input" placeholder="URL или поисковый запрос..." />
+          <input type="text" id="webSearchInput" class="custom-input" placeholder="URL or search query..." data-i18n-placeholder="web_search_placeholder" />
           <button class="btn btn-primary-compact" id="btnOpenWebSearch">
-            <span>Открыть</span>
+            <span data-i18n="open_btn">Open</span>
           </button>
         </div>
         <div class="cmd-presets-row" style="margin-top: 8px;">
@@ -794,16 +813,16 @@
                 <polyline points="10 9 9 9 8 9"></polyline>
               </svg>
             </div>
-            <span class="card-heading">Логи сервера (server.log)</span>
+            <span class="card-heading" data-i18n="server_logs_heading">Server Logs (server.log)</span>
           </div>
-          <button class="chip-action" id="btnRefreshServerLogs" type="button" title="Обновить журнал логов">
+          <button class="chip-action" id="btnRefreshServerLogs" type="button" title="Refresh server logs" data-i18n-title="refresh_logs">
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
             </svg>
-            <span>Обновить</span>
+            <span data-i18n="refresh_btn">Refresh</span>
           </button>
         </div>
-        <pre class="cmd-console-output" id="serverLogsOutput" style="max-height: 180px; margin-top: 6px;">Нажмите «Обновить» для чтения последних логов сервера</pre>
+        <pre class="cmd-console-output" id="serverLogsOutput" style="max-height: 180px; margin-top: 6px;" data-i18n="server_logs_placeholder">Tap Refresh to load latest server logs</pre>
       </div>
 
       <!-- Hotkeys & Window Actions Card -->
@@ -819,44 +838,44 @@
               <line x1="7" y1="16" x2="17" y2="16"></line>
             </svg>
           </div>
-          <span class="card-heading">Горячие клавиши</span>
+          <span class="card-heading" data-i18n="hotkeys_heading">Hotkeys</span>
         </div>
         <div class="btn-grid-3">
-          <button class="tactile-btn tactile-danger" id="btnHotCloseActive" title="Закрыть активное окно">
+          <button class="tactile-btn tactile-danger" id="btnHotCloseActive" title="Close active window" data-i18n-title="hotkey_close_title">
             <span class="hotkey-code">Alt+F4</span>
-            <span class="hotkey-sub">Закрыть</span>
+            <span class="hotkey-sub" data-i18n="hotkey_close">Close</span>
           </button>
-          <button class="tactile-btn" id="btnHotMinimizeAll" title="Свернуть все окна">
+          <button class="tactile-btn" id="btnHotMinimizeAll" title="Minimize all windows" data-i18n-title="hotkey_minimize_title">
             <span class="hotkey-code">Win+D</span>
-            <span class="hotkey-sub">Свернуть</span>
+            <span class="hotkey-sub" data-i18n="hotkey_minimize">Minimize</span>
           </button>
-          <button class="tactile-btn" id="btnHotAltTab" title="Переключить окно">
+          <button class="tactile-btn" id="btnHotAltTab" title="Switch window" data-i18n-title="hotkey_switch_title">
             <span class="hotkey-code">Alt+Tab</span>
-            <span class="hotkey-sub">Окно</span>
+            <span class="hotkey-sub" data-i18n="hotkey_window">Window</span>
           </button>
-          <button class="tactile-btn" id="btnHotCloseTab" title="Закрыть вкладку браузера">
+          <button class="tactile-btn" id="btnHotCloseTab" title="Close browser tab" data-i18n-title="hotkey_tab_title">
             <span class="hotkey-code">Ctrl+W</span>
-            <span class="hotkey-sub">Вкладка</span>
+            <span class="hotkey-sub" data-i18n="hotkey_tab">Tab</span>
           </button>
-          <button class="tactile-btn" id="btnHotFullscreen" title="Полный экран">
+          <button class="tactile-btn" id="btnHotFullscreen" title="Fullscreen" data-i18n-title="hotkey_fullscreen_title">
             <span class="hotkey-code">F11</span>
-            <span class="hotkey-sub">Экран</span>
+            <span class="hotkey-sub" data-i18n="hotkey_screen">Screen</span>
           </button>
-          <button class="tactile-btn" id="btnHotRefresh" title="Обновить страницу">
+          <button class="tactile-btn" id="btnHotRefresh" title="Refresh page" data-i18n-title="hotkey_refresh_title">
             <span class="hotkey-code">F5</span>
-            <span class="hotkey-sub">Обновить</span>
+            <span class="hotkey-sub" data-i18n="refresh_btn">Refresh</span>
           </button>
           <button class="tactile-btn" id="btnHotEsc">
             <span class="hotkey-code">Esc</span>
-            <span class="hotkey-sub">Отмена</span>
+            <span class="hotkey-sub" data-i18n="cancel_btn">Cancel</span>
           </button>
           <button class="tactile-btn" id="btnHotEnter">
             <span class="hotkey-code">Enter</span>
-            <span class="hotkey-sub">Ввод</span>
+            <span class="hotkey-sub" data-i18n="enter_key">Enter</span>
           </button>
           <button class="tactile-btn" id="btnHotSpace">
             <span class="hotkey-code">Space</span>
-            <span class="hotkey-sub">Пробел</span>
+            <span class="hotkey-sub" data-i18n="space_key">Space</span>
           </button>
         </div>
       </div>
@@ -872,16 +891,16 @@
                 <line x1="9" y1="21" x2="9" y2="9"></line>
               </svg>
             </div>
-            <span class="card-heading">Активные окна и процессы</span>
+            <span class="card-heading" data-i18n="active_windows_heading">Active Windows & Processes</span>
           </div>
-          <button class="icon-btn-sm" id="btnRefreshWindows" title="Обновить список окон">
+          <button class="icon-btn-sm" id="btnRefreshWindows" title="Refresh window list" data-i18n-title="refresh_windows_title">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
             </svg>
           </button>
         </div>
         <div id="activeWindowsList" class="active-windows-box">
-          <div class="loading-state-text">Загрузка списка окон...</div>
+          <div class="loading-state-text" data-i18n="loading_windows">Loading window list...</div>
         </div>
       </div>
     </section>
@@ -896,7 +915,7 @@
               <polygon points="5 3 19 12 5 21 5 3"></polygon>
             </svg>
           </div>
-          <span class="card-heading">Игры Steam</span>
+          <span class="card-heading" data-i18n="steam_games_heading">Steam Games</span>
         </div>
         <div class="apps-grid">
           <button class="app-card" data-app="cs2">
@@ -987,7 +1006,7 @@
               <rect x="3" y="14" width="7" height="7"></rect>
             </svg>
           </div>
-          <span class="card-heading">Приложения и система</span>
+          <span class="card-heading" data-i18n="apps_system_heading">Apps & System</span>
         </div>
         <div class="apps-grid">
           <button class="app-card highlight-ghost" data-app="steamghost">
@@ -1003,7 +1022,7 @@
             </div>
             <div class="app-details">
               <span class="app-name">SteamGhost</span>
-              <span class="app-desc" id="ghostStatusDesc">Фоновый idle игр</span>
+              <span class="app-desc" id="ghostStatusDesc" data-i18n="ghost_idle_desc">Background game idler</span>
             </div>
           </button>
           <button class="app-card" data-app="steam">
@@ -1015,7 +1034,7 @@
             </div>
             <div class="app-details">
               <span class="app-name">Steam</span>
-              <span class="app-desc">Игровой клиент</span>
+              <span class="app-desc" data-i18n="steam_desc">Game client</span>
             </div>
           </button>
           <button class="app-card" data-app="telegram">
@@ -1026,7 +1045,7 @@
             </div>
             <div class="app-details">
               <span class="app-name">Telegram</span>
-              <span class="app-desc">Мессенджер</span>
+              <span class="app-desc" data-i18n="telegram_desc">Messenger</span>
             </div>
           </button>
           <button class="app-card" data-app="chrome">
@@ -1040,7 +1059,7 @@
             </div>
             <div class="app-details">
               <span class="app-name">Chrome</span>
-              <span class="app-desc">Браузер</span>
+              <span class="app-desc" data-i18n="chrome_desc">Browser</span>
             </div>
           </button>
           <button class="app-card" data-app="taskmgr">
@@ -1050,8 +1069,8 @@
               </svg>
             </div>
             <div class="app-details">
-              <span class="app-name">Диспетчер задач</span>
-              <span class="app-desc">Task Manager</span>
+              <span class="app-name" data-i18n="taskmgr_name">Task Manager</span>
+              <span class="app-desc" data-i18n="taskmgr_desc">Windows processes</span>
             </div>
           </button>
           <button class="app-card" data-app="explorer">
@@ -1061,8 +1080,8 @@
               </svg>
             </div>
             <div class="app-details">
-              <span class="app-name">Проводник</span>
-              <span class="app-desc">Файлы Windows</span>
+              <span class="app-name" data-i18n="explorer_name">File Explorer</span>
+              <span class="app-desc" data-i18n="explorer_desc">Windows files</span>
             </div>
           </button>
         </div>
@@ -1077,33 +1096,33 @@
                 <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
               </svg>
             </div>
-            <span class="card-heading">Файловый менеджер ноутбука</span>
+            <span class="card-heading" data-i18n="fs_heading">PC File Manager</span>
           </div>
-          <span class="chip-label" id="fsCurrentDirLabel">Папки ПК</span>
+          <span class="chip-label" id="fsCurrentDirLabel" data-i18n="fs_pc_folders">PC Folders</span>
         </div>
 
         <div class="fs-breadcrumbs" id="fsBreadcrumbs">
-          <button class="fs-crumb-btn active" id="btnFsHome" type="button">🏠 Корневые папки</button>
-          <button class="fs-crumb-btn" id="btnFsUp" style="display: none;" type="button">⬆ Наверх</button>
+          <button class="fs-crumb-btn active" id="btnFsHome" type="button" data-i18n="fs_root_folders">Root Folders</button>
+          <button class="fs-crumb-btn" id="btnFsUp" style="display: none;" type="button" data-i18n="fs_up">Up</button>
           <div style="margin-left: auto; display: flex; gap: 6px;">
             <input type="file" id="fsUploadInput" style="display: none;" />
-            <button class="chip-action" id="btnFsUpload" title="Загрузить файл с телефона на ПК" type="button">
+            <button class="chip-action" id="btnFsUpload" title="Upload file from phone to PC" data-i18n-title="fs_upload_title" type="button">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
               </svg>
-              <span>Загрузить</span>
+              <span data-i18n="upload_btn">Upload</span>
             </button>
             <button class="chip-action" id="btnRefreshFs" type="button">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
               </svg>
-              <span>Обновить</span>
+              <span data-i18n="refresh_btn">Refresh</span>
             </button>
           </div>
         </div>
 
         <div class="fs-file-list" id="fsFileList">
-          <div class="loading-state-text">Загрузка папок...</div>
+          <div class="loading-state-text" data-i18n="loading_folders">Loading folders...</div>
         </div>
       </div>
     </section>
@@ -1111,12 +1130,12 @@
     <!-- TAB 4: PC Monitor & Telemetry -->
     <section class="tab-pane" id="tabMonitor">
       <div class="card-title-row space-between" style="padding: 0 4px 6px;">
-        <span class="card-heading">Аппаратная телеметрия</span>
-        <button class="chip-action" id="btnRefreshTelemetry" title="Обновить телеметрию">
+        <span class="card-heading" data-i18n="telemetry_heading">Hardware Telemetry</span>
+        <button class="chip-action" id="btnRefreshTelemetry" title="Refresh telemetry" data-i18n-title="refresh_telemetry">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
           </svg>
-          <span>Обновить</span>
+          <span data-i18n="refresh_btn">Refresh</span>
         </button>
       </div>
 
@@ -1125,8 +1144,8 @@
         <div class="monochrome-card stat-tile">
           <div class="stat-top">
             <div>
-              <span class="stat-label">ПРОЦЕССОР (CPU)</span>
-              <span class="stat-sublabel" id="cpuCores">— ядер</span>
+              <span class="stat-label" data-i18n="cpu_label">PROCESSOR (CPU)</span>
+              <span class="stat-sublabel" id="cpuCores" data-i18n="cpu_cores_default">— cores</span>
             </div>
             <span class="stat-val" id="cpuStat">0%</span>
           </div>
@@ -1139,8 +1158,8 @@
         <div class="monochrome-card stat-tile">
           <div class="stat-top">
             <div>
-              <span class="stat-label">ОЗУ (RAM)</span>
-              <span class="stat-sublabel" id="ramDetail">0 / 0 ГБ</span>
+              <span class="stat-label" data-i18n="ram_label">MEMORY (RAM)</span>
+              <span class="stat-sublabel" id="ramDetail" data-i18n="ram_default">0 / 0 GB</span>
             </div>
             <span class="stat-val" id="ramStat">0%</span>
           </div>
@@ -1153,7 +1172,7 @@
         <div class="monochrome-card stat-tile">
           <div class="stat-top">
             <div>
-              <span class="stat-label">ВИДЕОКАРТА (GPU)</span>
+              <span class="stat-label" data-i18n="gpu_label">GRAPHICS (GPU)</span>
               <span class="stat-sublabel" id="gpuName">NVIDIA RTX 2050</span>
             </div>
             <div style="display: flex; align-items: baseline; gap: 6px;">
@@ -1164,15 +1183,15 @@
           <div class="gauge-bar">
             <div class="gauge-fill" id="gpuFill" style="width: 0%"></div>
           </div>
-          <div class="stat-subinfo" id="gpuVram">VRAM: 0 / 0 МБ</div>
+          <div class="stat-subinfo" id="gpuVram" data-i18n="vram_default">VRAM: 0 / 0 MB</div>
         </div>
 
         <!-- DISK C: -->
         <div class="monochrome-card stat-tile" id="diskCardC">
           <div class="stat-top">
             <div>
-              <span class="stat-label">ДИСК C: (NVMe SSD)</span>
-              <span class="stat-sublabel" id="diskDetail">Свободно 0 ГБ</span>
+              <span class="stat-label" data-i18n="disk_c_label">DISK C: (NVMe SSD)</span>
+              <span class="stat-sublabel" id="diskDetail" data-i18n="disk_free_default">Free 0 GB</span>
             </div>
             <span class="stat-val" id="diskStat">0%</span>
           </div>
@@ -1185,8 +1204,8 @@
         <div class="monochrome-card stat-tile" id="diskCardD">
           <div class="stat-top">
             <div>
-              <span class="stat-label">ДИСК D: (ДАННЫЕ)</span>
-              <span class="stat-sublabel" id="diskDetailD">Свободно 0 ГБ</span>
+              <span class="stat-label" data-i18n="disk_d_label">DISK D: (DATA)</span>
+              <span class="stat-sublabel" id="diskDetailD" data-i18n="disk_free_default">Free 0 GB</span>
             </div>
             <span class="stat-val" id="diskStatD">0%</span>
           </div>
@@ -1199,30 +1218,30 @@
         <div class="monochrome-card stat-tile" id="pingCard">
           <div class="stat-top">
             <div>
-              <span class="stat-label">СЕТЬ И ПИНГ (8.8.8.8)</span>
-              <span class="stat-sublabel" id="pingStatus">🟢 Онлайн</span>
+              <span class="stat-label" data-i18n="ping_label">NETWORK & PING (8.8.8.8)</span>
+              <span class="stat-sublabel" id="pingStatus" data-i18n="ping_online">Online</span>
             </div>
             <span class="stat-val" id="pingStat">-- ms</span>
           </div>
           <div class="gauge-bar">
             <div class="gauge-fill" id="pingFill" style="width: 10%"></div>
           </div>
-          <div class="stat-subinfo" id="pingDetail">Пинг до серверов Google</div>
+          <div class="stat-subinfo" id="pingDetail" data-i18n="ping_detail_default">Ping to Google DNS</div>
         </div>
 
-        <!-- BATTERY (АККУМУЛЯТОР) -->
+        <!-- BATTERY -->
         <div class="monochrome-card stat-tile" id="batteryCard">
           <div class="stat-top">
             <div>
-              <span class="stat-label">АККУМУЛЯТОР НОУТБУКА</span>
-              <span class="stat-sublabel" id="batteryStatus">⚡ Подключено к сети 220V</span>
+              <span class="stat-label" data-i18n="battery_label">LAPTOP BATTERY</span>
+              <span class="stat-sublabel" id="batteryStatus" data-i18n="battery_ac_default">AC Power Connected</span>
             </div>
             <span class="stat-val" id="batteryStat">--%</span>
           </div>
           <div class="gauge-bar">
             <div class="gauge-fill" id="batteryFill" style="width: 0%"></div>
           </div>
-          <div class="stat-subinfo" id="batteryDetail">Питание от розетки, отключение исключено</div>
+          <div class="stat-subinfo" id="batteryDetail" data-i18n="battery_ac_detail">Plugged into AC outlet, power loss prevented</div>
         </div>
       </div>
 
@@ -1237,35 +1256,35 @@
                 <line x1="12" y1="17" x2="12" y2="21"></line>
               </svg>
             </div>
-            <span class="card-heading">Экран ПК (Live Preview)</span>
+            <span class="card-heading" data-i18n="screen_preview_heading">PC Screen (Live Preview)</span>
           </div>
           <div style="display: flex; gap: 6px;">
-            <button class="chip-action" id="btnDownloadScreenSnapshot" title="Скачать снимок экрана">
+            <button class="chip-action" id="btnDownloadScreenSnapshot" title="Download screen snapshot" data-i18n-title="download_snapshot">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
               </svg>
               <span>HD</span>
             </button>
-            <button class="chip-action" id="btnRefreshScreenSnapshot" title="Обновить снимок экрана">
+            <button class="chip-action" id="btnRefreshScreenSnapshot" title="Refresh screen snapshot" data-i18n-title="refresh_snapshot">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
               </svg>
-              <span>Снимок</span>
+              <span data-i18n="snapshot_btn">Snapshot</span>
             </button>
           </div>
         </div>
-        <div class="screen-preview-container" id="screenPreviewBox" title="Тапните для просмотра во весь экран">
+        <div class="screen-preview-container" id="screenPreviewBox" title="Tap to view fullscreen" data-i18n-title="tap_fullscreen">
           <div class="screen-preview-placeholder" id="screenPlaceholder">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color: var(--text-muted); margin-bottom: 6px;"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-            <span>Нажмите «Снимок», чтобы посмотреть экран ПК</span>
+            <span data-i18n="snapshot_placeholder">Tap Snapshot to view your PC screen</span>
           </div>
-          <img id="screenPreviewImg" src="" alt="Экран ПК" style="display: none;">
+          <img id="screenPreviewImg" src="" alt="PC Screen" style="display: none;">
         </div>
       </div>
 
       <div class="monochrome-card">
         <div class="card-title-row">
-          <span class="card-heading-sm">Активное окно на мониторе:</span>
+          <span class="card-heading-sm" data-i18n="active_window_heading">Active window on display:</span>
         </div>
         <div class="active-win-pill" id="activeWindowTitle">—</div>
       </div>
@@ -1273,28 +1292,28 @@
       <!-- Clipboard Bridge -->
       <div class="monochrome-card">
         <div class="card-title-row space-between">
-          <span class="card-heading-sm">Буфер обмена ПК (Синхронизация)</span>
+          <span class="card-heading-sm" data-i18n="clipboard_heading">PC Clipboard (Sync)</span>
           <div style="display: flex; gap: 6px;">
-            <button class="chip-action" id="btnCopyClipToPhone" title="Скопировать текст буфера ПК на телефон">
+            <button class="chip-action" id="btnCopyClipToPhone" title="Copy PC clipboard text to phone" data-i18n-title="copy_clip_phone_title">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
               </svg>
-              <span>В телефон</span>
+              <span data-i18n="to_phone_btn">To Phone</span>
             </button>
             <button class="chip-action" id="btnRefreshClip">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
               </svg>
-              <span>Обновить</span>
+              <span data-i18n="refresh_btn">Refresh</span>
             </button>
           </div>
         </div>
-        <div class="clipboard-display" id="pcClipboardView">Нажмите «Обновить» для чтения буфера ПК</div>
+        <div class="clipboard-display" id="pcClipboardView" data-i18n="clip_placeholder">Tap Refresh to read PC clipboard</div>
         <div class="clipboard-input-row">
-          <input type="text" id="clipInput" class="custom-input" placeholder="Текст для буфера ПК...">
-          <button class="btn btn-secondary-compact" id="btnPastePhoneToClip" title="Вставить из буфера телефона" type="button">📋 Из тел</button>
-          <button class="btn btn-primary-compact" id="btnSendClip">Отправить</button>
+          <input type="text" id="clipInput" class="custom-input" placeholder="Text for PC clipboard..." data-i18n-placeholder="clip_input_placeholder">
+          <button class="btn btn-secondary-compact" id="btnPastePhoneToClip" title="Paste from phone clipboard" data-i18n-title="paste_phone_title" data-i18n="from_phone_btn" type="button">From Phone</button>
+          <button class="btn btn-primary-compact" id="btnSendClip" data-i18n="send_btn">Send</button>
         </div>
       </div>
 
@@ -1313,13 +1332,13 @@
                 <line x1="21" y1="12" x2="23" y2="12"></line>
               </svg>
             </div>
-            <span class="card-heading">Яркость экрана ноутбука</span>
+            <span class="card-heading" data-i18n="brightness_heading">Laptop Screen Brightness</span>
           </div>
           <span class="chip-label" id="brightnessLabel">90%</span>
         </div>
         <div class="btn-grid-4">
           <button class="tactile-btn btn-brightness-step" data-level="0" type="button">
-            <span>0% (Эко)</span>
+            <span data-i18n="brightness_eco">0% (Eco)</span>
           </button>
           <button class="tactile-btn btn-brightness-step" data-level="30" type="button">
             <span>30%</span>
@@ -1344,7 +1363,7 @@
           <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
         </svg>
       </div>
-      <span>Чат</span>
+      <span data-i18n="nav_chat">Chat</span>
     </button>
     <button class="nav-item" data-tab="tabControls">
       <div class="nav-icon-wrapper">
@@ -1360,7 +1379,7 @@
           <line x1="17" y1="16" x2="23" y2="16"></line>
         </svg>
       </div>
-      <span>Пульт</span>
+      <span data-i18n="nav_controls">Controls</span>
     </button>
     <button class="nav-item" data-tab="tabApps">
       <div class="nav-icon-wrapper">
@@ -1371,7 +1390,7 @@
           <rect x="3" y="14" width="7" height="7"></rect>
         </svg>
       </div>
-      <span>Запуск</span>
+      <span data-i18n="nav_apps">Apps</span>
     </button>
     <button class="nav-item" data-tab="tabMonitor">
       <div class="nav-icon-wrapper">
@@ -1379,7 +1398,7 @@
           <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
         </svg>
       </div>
-      <span>Монитор</span>
+      <span data-i18n="nav_monitor">Monitor</span>
     </button>
   </nav>
 
@@ -1389,10 +1408,10 @@
     <div class="drawer-header">
       <div class="drawer-title-box">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-        <span class="drawer-heading">История диалогов</span>
+        <span class="drawer-heading" data-i18n="drawer_heading">Conversation History</span>
         <span class="drawer-count-badge" id="drawerCountBadge">0</span>
       </div>
-      <button class="icon-btn-sm" id="btnCloseDrawer" title="Закрыть меню">
+      <button class="icon-btn-sm" id="btnCloseDrawer" title="Close menu" data-i18n-title="close_menu">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
@@ -1400,17 +1419,17 @@
     <div class="drawer-actions">
       <button class="btn-drawer-new" id="btnDrawerNewChat">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-        <span>Новый диалог</span>
+        <span data-i18n="new_conversation">New Conversation</span>
       </button>
     </div>
 
     <div class="drawer-search-wrap">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-      <input type="text" id="drawerSearchInput" class="custom-input" placeholder="Поиск по диалогам...">
+      <input type="text" id="drawerSearchInput" class="custom-input" placeholder="Search conversations..." data-i18n-placeholder="search_conversations">
     </div>
 
     <div class="drawer-list" id="drawerList">
-      <div class="loading-state-text">Загрузка диалогов...</div>
+      <div class="loading-state-text" data-i18n="loading_conversations">Loading conversations...</div>
     </div>
   </aside>
 
@@ -1418,35 +1437,35 @@
   <div class="modal-backdrop" id="settingsModal">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 class="modal-title">Подключение к ПК</h3>
+        <h3 class="modal-title" data-i18n="settings_title">Connect to PC</h3>
         <span class="modal-tag">LAN BRIDGE</span>
       </div>
-      <p class="modal-desc">Укажи локальный IP или Cloudflare URL:</p>
+      <p class="modal-desc" data-i18n="settings_desc">Enter local IP or Cloudflare URL:</p>
       
       <div class="input-field-group">
-        <label for="serverHostInput">Локальный IP или Cloudflare URL:</label>
-        <input type="text" id="serverHostInput" class="custom-input" placeholder="192.168.1.100 или https://xxxx.trycloudflare.com">
+        <label for="serverHostInput" data-i18n="settings_host_label">Local IP or Cloudflare URL:</label>
+        <input type="text" id="serverHostInput" class="custom-input" placeholder="192.168.1.100 or https://xxxx.trycloudflare.com" data-i18n-placeholder="settings_host_placeholder">
       </div>
       <div class="input-field-group">
-        <label for="serverPortInput">Порт HTTP (для локального IP):</label>
+        <label for="serverPortInput" data-i18n="settings_port_label">HTTP Port (for local IP):</label>
         <input type="number" id="serverPortInput" class="custom-input" placeholder="8765">
       </div>
       <div class="cloud-tunnel-info" id="cloudTunnelInfoBox">
-        <span class="cloud-info-label">Cloudflare URL (приходит в Telegram @trasherlvx):</span>
+        <span class="cloud-info-label" data-i18n="cloud_url_label">Cloudflare URL (sent via Telegram / Beacon):</span>
         <div class="cloud-url-row" style="margin-top: 8px;">
           <input type="text" id="cloudUrlDisplay" class="custom-input" readonly placeholder="https://xxxx.trycloudflare.com">
-          <button class="chip-action" id="btnUseCloudUrl" type="button">Вставить</button>
+          <button class="chip-action" id="btnUseCloudUrl" type="button" data-i18n="paste_btn">Paste</button>
         </div>
         <div style="margin-top: 8px;">
           <button class="btn btn-secondary-compact" id="btnDownloadApkFromWeb" type="button" style="width: 100%;">
-            <span>📥 Скачать свежий PCRemote.apk</span>
+            <span data-i18n="download_apk_btn">Download latest PCRemote.apk</span>
           </button>
         </div>
       </div>
 
       <div class="modal-btn-row">
-        <button class="btn btn-secondary" id="btnCancelSettings">Отмена</button>
-        <button class="btn btn-primary" id="btnSaveSettings">Сохранить</button>
+        <button class="btn btn-secondary" id="btnCancelSettings" data-i18n="cancel_btn">Cancel</button>
+        <button class="btn btn-primary" id="btnSaveSettings" data-i18n="save_btn">Save</button>
       </div>
     </div>
   </div>
@@ -1456,19 +1475,19 @@
     <div class="image-modal-card">
       <div class="image-modal-header">
         <div class="image-modal-header-left">
-          <span class="image-modal-title" id="imageModalTitle">Снимок экрана</span>
+          <span class="image-modal-title" id="imageModalTitle" data-i18n="screenshot_title">Screenshot</span>
         </div>
         <div class="image-modal-actions">
           <div class="zoom-controls-group">
-            <button class="zoom-btn" id="btnZoomOut" title="Уменьшить (Zoom -)" type="button">
+            <button class="zoom-btn" id="btnZoomOut" title="Zoom out" data-i18n-title="zoom_out" type="button">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
             </button>
-            <button class="zoom-level-pill" id="btnZoomReset" title="Сбросить масштаб (100%)" type="button">100%</button>
-            <button class="zoom-btn" id="btnZoomIn" title="Увеличить (Zoom +)" type="button">
+            <button class="zoom-level-pill" id="btnZoomReset" title="Reset zoom (100%)" data-i18n-title="zoom_reset" type="button">100%</button>
+            <button class="zoom-btn" id="btnZoomIn" title="Zoom in" data-i18n-title="zoom_in" type="button">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
             </button>
           </div>
-          <button class="icon-btn-sm" id="btnCloseImageModal" title="Закрыть просмотр" type="button">
+          <button class="icon-btn-sm" id="btnCloseImageModal" title="Close preview" data-i18n-title="close_preview" type="button">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
           </button>
         </div>
@@ -1477,7 +1496,7 @@
         <div class="image-zoom-viewport" id="imageZoomViewport">
           <img id="imageModalImg" src="" alt="Fullscreen Screenshot" draggable="false">
         </div>
-        <div class="image-zoom-hint" id="imageZoomHint">Двойной тап или щипок пальцами для зума</div>
+        <div class="image-zoom-hint" id="imageZoomHint" data-i18n="zoom_hint">Double-tap or pinch to zoom</div>
       </div>
     </div>
   </div>
@@ -1485,6 +1504,6 @@
   <!-- Toast Notification Container -->
   <div class="toast-container" id="toastContainer"></div>
 
-  <script src="app.js?v=3.0.0"></script>
+  <script src="app.js?v=3.1.0"></script>
 </body>
 </html>

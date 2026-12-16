@@ -1,8 +1,1105 @@
 /**
- * Antigravity PC Remote 3.0 - Client Application Logic
+ * Antigravity PC Remote 3.1 - Client Application Logic
  * ChatGPT Minimalist Monochrome Edition
- * Screenshot pasting/attaching, truthful live status, PC hardware controls.
+ * Bilingual (EN / UK), Light/Dark theme, screenshot attaching, live status, PC controls.
  */
+
+// --- INTERNATIONALIZATION (EN primary, UK secondary) & THEME ---
+const LANG_STORAGE_KEY = "pc_remote_lang";
+const THEME_STORAGE_KEY = "pc_remote_theme";
+const SUPPORTED_LANGS = ["en", "uk"];
+
+const I18N = {
+  en: {
+    all_conversations: "All conversations",
+    open_conversations_menu: "Open conversations menu",
+    game_mode_pill_title: "Game Mode active: Alt-Tab and stutter protection",
+    game_label: "Game",
+    laptop_battery: "Laptop battery",
+    language_label: "Language",
+    toggle_theme: "Toggle light/dark theme",
+    connection_settings: "Connection settings",
+    settings: "Settings",
+    pc_offline_title: "PC is not responding",
+    pc_offline_desc: "Not on the same Wi-Fi network or PC is powered off",
+    find_via_internet: "Find via Internet",
+    ide_closed_title: "Antigravity is not running on PC",
+    ide_closed_desc: "Tap Launch or send a message — IDE will start automatically",
+    launch_btn: "Launch",
+    open_conv_history: "Open conversation history",
+    conv_loading: "Conversation...",
+    agent_status: "Agent status",
+    agent_action: "Working...",
+    agent_thinking: "Thinking...",
+    agent_thinking_detail: "Thinking about response...",
+    agent_executing_detail: "Agent is executing task...",
+    search_in_chat: "Search in conversation",
+    create_new_chat: "Create new conversation",
+    chat_search_placeholder: "Search in current conversation...",
+    empty_title: "How can I help?",
+    empty_desc: "Send prompts, control your PC, or attach screenshots for analysis.",
+    agent_processing: "Agent is processing request...",
+    stop_agent_title: "Stop agent execution",
+    stop_btn: "Stop",
+    queued_title: "Queued",
+    queued_subtitle: "Will send after reply",
+    queued_collapsed: "Collapsed ({short}) • Tap ▾",
+    screenshot_word: "Screenshot",
+    message_word: "Message",
+    toggle_queue: "Toggle queue",
+    toggle_queue_aria: "Collapse or expand queue",
+    add_macro_title: "Add custom macro",
+    add_macro_btn: "Macro",
+    tap_fullscreen: "Tap to view fullscreen",
+    remove_screenshot: "Remove screenshot",
+    attachment_hint: "Tap to open fullscreen",
+    attach_title: "Choose screenshot or photo",
+    attach_aria: "Attach",
+    capture_pc_title: "Capture PC screen",
+    capture_pc_aria: "PC Screenshot",
+    ask_antigravity: "Ask Antigravity...",
+    msg_to_queue: "Message to queue...",
+    voice_title: "Voice input (dictation)",
+    voice_aria: "Dictation",
+    send_message: "Send message",
+    add_to_queue: "Add to queue",
+    send_aria: "Send",
+    game_mode_heading: "Game Mode (Do Not Disturb)",
+    gm_auto: "Auto",
+    gm_always_on: "Always ON",
+    gm_off: "OFF",
+    gm_shield_on: "SHIELD ON",
+    gm_desc_default: "Auto-protection: volume, media, brightness, terminal, and AI chat run silently in the background without Alt+Tab, focus stealing, FPS drops, or accidental touchpad taps.",
+    gm_desc_game: "Protection active for {game}: AI chat, volume, media, and terminal run silently without Alt+Tab or FPS drops.",
+    gm_desc_forced: "Forced protection active: AI chat, volume, and media run without Alt+Tab; window focus and touchpad are suppressed.",
+    quota_heading: "Antigravity Plan & Quotas",
+    refresh_quotas: "Refresh quotas",
+    refresh_btn: "Refresh",
+    loading_profile: "Loading profile...",
+    gemini_5h_label: "Gemini · 5-hour limit",
+    gemini_weekly_label: "Gemini · Weekly limit",
+    claude_gpt_label: "Claude & GPT · Quotas",
+    quota_reset_5h_default: "Full reset in ~4h 20m",
+    quota_reset_weekly_default: "Full reset in ~4 days",
+    claude_available: "Available (full access)",
+    pct_remaining: "{pct}% remaining",
+    accounts_heading: "Antigravity Accounts (Quotas & Limits)",
+    refresh_accounts: "Refresh accounts list",
+    accounts_desc: "Out of limits? Switch account in 1 tap or sign in from your phone — Antigravity on PC picks up the new profile immediately without data loss.",
+    loading_accounts: "Loading accounts...",
+    auto_continue_switch: "Automatically continue conversation after account switch",
+    sign_in_google: "Sign in with Google",
+    sign_in_on_pc: "Sign in on PC",
+    launch_ide: "Launch IDE",
+    restart_ide: "Restart IDE",
+    manual_auth_toggle: "Enter auth code manually (if direct redirect fails)",
+    paste_auth_code: "Paste code (4/0A...)",
+    ok_btn: "OK",
+    volume_heading: "System Volume",
+    media_heading: "Media Controls",
+    prev_track: "Previous track",
+    next_track: "Next track",
+    power_heading: "Power, Display & Launch",
+    lock_pc: "Lock PC",
+    screen_off: "Screen Off",
+    sleep_pc: "Sleep",
+    wake_pc: "Wake PC (WoL)",
+    shutdown_pc: "Shut Down PC",
+    restart_pc: "Restart PC",
+    cancel_shutdown: "Cancel Shutdown/Reboot",
+    launch_antigravity_ide: "Launch Antigravity IDE",
+    ide_active_label: "Antigravity active (Focus / Bring up)",
+    ide_closed_label: "Launch Antigravity IDE (Currently closed)",
+    keep_awake_on: "Caffeine (Keep Awake): ON",
+    keep_awake_off: "Caffeine (Keep Awake): OFF",
+    network_heading: "Network, Wi-Fi & Auto-Reconnect",
+    refresh_network_title: "Refresh network status and Wi-Fi profiles",
+    status_btn: "Status",
+    checking_network: "Checking network...",
+    tunnel_unknown: "Tunnel: —",
+    network_guard_default: "Network Guard: 24/7 monitoring active",
+    reconnect_network: "Reconnect Internet (Wi-Fi + Tunnel)",
+    wifi_profile_aria: "PC Wi-Fi profile",
+    loading_wifi: "Loading Wi-Fi profiles...",
+    switch_wifi: "Switch Wi-Fi",
+    restart_cloudflare: "Restart Cloudflare",
+    autoguard_on: "Auto-Reconnect: ON",
+    autoguard_off: "Auto-Reconnect: OFF",
+    trackpad_heading: "Virtual Trackpad & PC Mouse",
+    trackpad_status: "Swipe to move",
+    force_input_game: "Allow mouse & typing over Game Mode",
+    trackpad_hint: "Swipe to move mouse cursor",
+    mouse_left: "Left Click",
+    mouse_double: "2x Click",
+    mouse_right: "Right Click",
+    direct_type_placeholder: "Type text into active window...",
+    type_btn: "Type",
+    terminal_heading: "PC Terminal (PowerShell)",
+    running_status: "Running...",
+    cmd_placeholder: "Command: ipconfig, get-process, tasklist...",
+    run_btn: "Run",
+    cmd_output_label: "COMMAND OUTPUT",
+    copy_btn: "Copy",
+    clear_btn: "Clear",
+    process_heading: "Process Manager (Top by RAM)",
+    refresh_processes: "Refresh processes",
+    loading_processes: "Loading processes...",
+    browser_heading: "Open Website or Search on PC",
+    web_search_placeholder: "URL or search query...",
+    open_btn: "Open",
+    server_logs_heading: "Server Logs (server.log)",
+    refresh_logs: "Refresh server logs",
+    server_logs_placeholder: "Tap Refresh to load latest server logs",
+    hotkeys_heading: "Hotkeys",
+    hotkey_close_title: "Close active window",
+    hotkey_close: "Close",
+    hotkey_minimize_title: "Minimize all windows",
+    hotkey_minimize: "Minimize",
+    hotkey_switch_title: "Switch window",
+    hotkey_window: "Window",
+    hotkey_tab_title: "Close browser tab",
+    hotkey_tab: "Tab",
+    hotkey_fullscreen_title: "Fullscreen",
+    hotkey_screen: "Screen",
+    hotkey_refresh_title: "Refresh page",
+    cancel_btn: "Cancel",
+    enter_key: "Enter",
+    space_key: "Space",
+    active_windows_heading: "Active Windows & Processes",
+    refresh_windows_title: "Refresh window list",
+    loading_windows: "Loading window list...",
+    steam_games_heading: "Steam Games",
+    apps_system_heading: "Apps & System",
+    ghost_idle_desc: "Background game idler",
+    ghost_running_desc: "● RUNNING (Idle)",
+    steam_desc: "Game client",
+    telegram_desc: "Messenger",
+    chrome_desc: "Browser",
+    taskmgr_name: "Task Manager",
+    taskmgr_desc: "Windows processes",
+    explorer_name: "File Explorer",
+    explorer_desc: "Windows files",
+    fs_heading: "PC File Manager",
+    fs_pc_folders: "PC Folders",
+    fs_root_folders: "Root Folders",
+    fs_up: "Up",
+    fs_upload_title: "Upload file from phone to PC",
+    upload_btn: "Upload",
+    loading_folders: "Loading folders...",
+    telemetry_heading: "Hardware Telemetry",
+    refresh_telemetry: "Refresh telemetry",
+    cpu_label: "PROCESSOR (CPU)",
+    cpu_cores_default: "— cores",
+    cpu_cores_fmt: "{cores} cores",
+    ram_label: "MEMORY (RAM)",
+    ram_default: "0 / 0 GB",
+    gpu_label: "GRAPHICS (GPU)",
+    vram_default: "VRAM: 0 / 0 MB",
+    gpu_not_found: "Not detected",
+    gpu_unavailable: "GPU unavailable",
+    disk_c_label: "DISK C: (NVMe SSD)",
+    disk_d_label: "DISK D: (DATA)",
+    disk_free_default: "Free 0 GB",
+    disk_free_fmt: "Free {free} of {total} GB",
+    ping_label: "NETWORK & PING (8.8.8.8)",
+    ping_online: "Online",
+    ping_detail_default: "Ping to Google DNS",
+    ping_excellent: "Excellent",
+    ping_normal: "Normal",
+    ping_high: "High",
+    battery_label: "LAPTOP BATTERY",
+    battery_ac_default: "AC Power Connected",
+    battery_ac_detail: "Plugged into AC outlet, power loss prevented",
+    battery_on_battery: "Running on Battery",
+    battery_on_battery_detail: "Warning: AC disconnected! Charge: {pct}%{mins}",
+    mins_short: " (~{mins} min)",
+    screen_preview_heading: "PC Screen (Live Preview)",
+    download_snapshot: "Download screen snapshot",
+    refresh_snapshot: "Refresh screen snapshot",
+    snapshot_btn: "Snapshot",
+    snapshot_placeholder: "Tap Snapshot to view your PC screen",
+    active_window_heading: "Active window on display:",
+    clipboard_heading: "PC Clipboard (Sync)",
+    copy_clip_phone_title: "Copy PC clipboard text to phone",
+    to_phone_btn: "To Phone",
+    clip_placeholder: "Tap Refresh to read PC clipboard",
+    clip_input_placeholder: "Text for PC clipboard...",
+    paste_phone_title: "Paste from phone clipboard",
+    from_phone_btn: "From Phone",
+    send_btn: "Send",
+    brightness_heading: "Laptop Screen Brightness",
+    brightness_eco: "0% (Eco)",
+    nav_chat: "Chat",
+    nav_controls: "Controls",
+    nav_apps: "Apps",
+    nav_monitor: "Monitor",
+    drawer_heading: "Conversation History",
+    close_menu: "Close menu",
+    new_conversation: "New Conversation",
+    search_conversations: "Search conversations...",
+    loading_conversations: "Loading conversations...",
+    settings_title: "Connect to PC",
+    settings_desc: "Enter local IP or Cloudflare URL:",
+    settings_host_label: "Local IP or Cloudflare URL:",
+    settings_host_placeholder: "192.168.1.100 or https://xxxx.trycloudflare.com",
+    settings_port_label: "HTTP Port (for local IP):",
+    cloud_url_label: "Cloudflare URL (sent via Telegram / Beacon):",
+    paste_btn: "Paste",
+    download_apk_btn: "Download latest PCRemote.apk",
+    save_btn: "Save",
+    screenshot_title: "Screenshot",
+    zoom_out: "Zoom out",
+    zoom_reset: "Reset zoom (100%)",
+    zoom_in: "Zoom in",
+    close_preview: "Close preview",
+    zoom_hint: "Double-tap or pinch to zoom",
+    // Dynamic JS strings
+    toast_reconnected_cf: "Connection restored via Cloudflare!",
+    toast_reconnected_lan: "Connection restored over local Wi-Fi!",
+    to_terminal_btn: "To Terminal",
+    toast_copied_clip: "Copied to clipboard!",
+    toast_copy_failed: "Failed to copy",
+    toast_pasted_terminal: "Inserted into PC terminal",
+    toast_msg_copied: "Message copied to clipboard!",
+    toast_code_copied: "Code copied to clipboard!",
+    toast_invalid_img: "Invalid image format",
+    toast_attach_image_hint: "Please attach an image (PNG, JPG, WEBP)",
+    toast_screenshot_attached: "Screenshot attached!",
+    toast_capturing_screen: "Capturing PC screen...",
+    src_desktop: "PC Desktop",
+    src_antigravity: "Antigravity Window",
+    toast_screenshot_ready: "Screenshot ({src}) ready to send!",
+    toast_screenshot_failed: "Failed to take screenshot: {err}",
+    toast_capture_error: "Screen capture error: {err}",
+    err_word: "error",
+    toast_stopping_agent: "Stopping agent execution...",
+    toast_agent_stopped: "Agent stopped!",
+    toast_stop_failed: "Failed to stop: {err}",
+    btn_not_found: "button not found",
+    toast_stop_error: "Stop error: {err}",
+    notif_task_done: "Task completed successfully!",
+    toast_task_done: "Agent task finished!",
+    voice_listening: "Listening... Speak into microphone",
+    toast_voice_on: "Voice input enabled",
+    toast_mic_denied: "Allow microphone access in app settings",
+    toast_speech_err: "Recognition error: {err}",
+    toast_voice_unsupported: "Voice input is not supported on this device",
+    capturing_screen_label: "Capturing PC screen...",
+    capture_failed_label: "Failed to capture screen",
+    snapshot_error_label: "Error loading snapshot",
+    edit_msg_placeholder: "Edit message text...",
+    toast_text_empty: "Text cannot be empty",
+    img_no_text: "Image without text",
+    send_now_title: "Send now",
+    edit_title: "Edit",
+    delete_queue_title: "Remove from queue",
+    toast_queue_deleted: "Message removed from queue",
+    toast_queue_sent_now: "Message sent now!",
+    toast_queue_updated: "Queued message updated",
+    toast_action_error: "Error: {err}",
+    action_failed: "action failed",
+    toast_queue_error: "Queue error: {err}",
+    screenshot_attached_badge: "Screenshot attached",
+    copy_msg_title: "Copy message",
+    toast_enter_msg_or_img: "Enter message text or attach a screenshot",
+    queued_banner: "Added to Antigravity queue...",
+    sent_banner: "Sent to Antigravity. Waiting for reply...",
+    toast_queued_ok: "Message queued in Antigravity!",
+    toast_sent_ok: "Prompt sent to IDE!",
+    send_failed: "Failed to send",
+    toast_conn_error: "Connection error: {err}",
+    conn_timeout: "Connection timeout",
+    yesterday_label: "Yesterday",
+    new_conv_title: "New Conversation",
+    conv_prefix: "Chat {id}",
+    toast_pinned: "Conversation pinned",
+    toast_unpinned: "Conversation unpinned",
+    toast_pin_failed: "Failed to update pin status",
+    agent_running_title: "Agent is running a task",
+    running_badge: "Running",
+    pin_label: "Pin",
+    unpin_label: "Unpin",
+    nothing_found: "Nothing found",
+    no_saved_convs: "No saved conversations",
+    pinned_section: "Pinned",
+    other_results: "Other results",
+    recent_section: "Recent",
+    toast_switch_conv_err: "Failed to switch conversation",
+    toast_new_conv_err: "Failed to create conversation",
+    pc_online: "PC Online",
+    offline_label: "Offline",
+    gm_toast_auto: "Game Mode: AUTO (enables automatically when a game launches)",
+    gm_toast_on: "Game Mode: ON (game protected from Alt-Tab and stutters)",
+    gm_toast_off: "Game Mode: OFF (unrestricted controls)",
+    gm_mode_updated: "Mode updated",
+    gm_toast_err: "Failed to configure Game Mode",
+    toast_done_action: "Done: {action}",
+    gm_blocked_default: "Blocked by Game Mode",
+    toast_pc_conn_err: "PC connection error",
+    no_active_windows: "No active visible windows",
+    focus_title: "Bring to front",
+    focus_btn: "Focus",
+    close_win_title: "Close window",
+    toast_focused_win: "Focused: {title}",
+    toast_closed_win: "Closed: {title}",
+    windows_load_err: "Failed to load window list",
+    pc_clip_empty: "(PC clipboard is empty)",
+    toast_clip_read: "PC clipboard loaded",
+    toast_clip_read_err: "Failed to read PC clipboard",
+    toast_clip_sent: "Copied to PC clipboard!",
+    toast_clip_send_err: "Failed to update PC clipboard",
+    pc_screen_modal_title: "PC Screen",
+    toast_refreshing_snapshot: "Refreshing screen snapshot...",
+    pc_live_view_title: "PC Screen (Live View)",
+    chat_screenshot_title: "Chat Screenshot",
+    toast_telemetry_updated: "Telemetry updated",
+    toast_wol_sent: "Magic Packet (WoL) sent to Wi-Fi and LAN! Waiting for PC...",
+    toast_wol_apk_only: "WoL is available from the Android APK on the same Wi-Fi",
+    toast_ide_restarting: "Restarting Antigravity IDE...",
+    toast_ide_launching: "Launching Antigravity IDE on PC...",
+    toast_ide_ready: "Antigravity is ready!",
+    toast_ide_waiting: "Waiting for IDE to start...",
+    toast_ide_launch_err: "IDE launch error: {err}",
+    toast_searching_pc: "Searching for active PC address...",
+    toast_connecting_cf: "Connecting via Cloudflare...",
+    toast_paste_cf_settings: "Paste Cloudflare URL from Telegram in Settings",
+    confirm_sleep: "WARNING: If you are traveling without the laptop, putting it to sleep will drop connectivity and remote wake over the internet without your home router will not work.\n\nPut PC to sleep?",
+    confirm_shutdown: "Are you sure you want to SHUT DOWN the PC completely?\n\nOn the same Wi-Fi network you can wake it via WoL (if enabled in BIOS), but remotely over the internet a powered-off PC cannot wake.",
+    toast_shutdown_5s: "Shutting down PC in 5s... Tap Cancel if you changed your mind!",
+    confirm_restart: "Restart PC? Server and Antigravity will auto-restart and reconnect in 15-25 seconds.",
+    toast_restarting_pc: "Restarting PC... Server and Antigravity will recover automatically.",
+    toast_shutdown_cancelled: "Shutdown / restart cancelled!",
+    toast_enter_url: "Enter URL or search query",
+    toast_opening_url: "Opening on PC: {q}",
+    toast_windows_updated: "Window list updated",
+    toast_cf_pasted: "Cloudflare URL inserted!",
+    toast_apk_downloading: "Downloading PCRemote.apk...",
+    toast_settings_saved: "Settings saved. Checking connection...",
+    cmd_starting: "Running command...",
+    cmd_exit_code: "Code: {code}",
+    error_label: "Error",
+    unknown_error: "Unknown error",
+    net_failure: "Network error",
+    toast_output_copied: "Output copied to clipboard",
+    gm_mouse_blocked: "Game Mode: mouse suppressed",
+    gm_click_blocked: "Game Mode: click blocked",
+    gm_type_blocked: "Game Mode: typing blocked",
+    toast_typed_ok: "Text typed into PC window",
+    toast_type_err: "Typing error: {err}",
+    proc_load_err: "Failed to load processes",
+    proc_meta_fmt: "PID: {pid} • RAM: {mem} MB • CPU: {cpu}%",
+    kill_proc_btn: "End",
+    confirm_kill_proc: "Terminate process {name} (PID: {pid})?",
+    toast_proc_killed: "Process {name} terminated",
+    kill_failed: "Failed to terminate",
+    proc_fetch_fail: "Process loading failed",
+    loading_files: "Loading files...",
+    folder_read_err: "Failed to read folder",
+    folder_empty: "Folder is empty",
+    folder_word: "Folder",
+    read_fail_fmt: "Read error: {err}",
+    bytes_units: ["B", "KB", "MB", "GB"],
+    toast_brightness: "Screen brightness: {level}%",
+    toast_brightness_err: "Brightness error: {err}",
+    delete_macro_title: "Delete macro",
+    toast_macro_deleted: "Macro deleted",
+    prompt_macro_name: "Macro button label (e.g. 'Run Tests'):",
+    prompt_macro_text: "Prompt text for '{name}':",
+    toast_macro_added: "Macro '{name}' added!",
+    toast_awake_on: "Caffeine enabled: PC will stay awake!",
+    toast_awake_off: "Caffeine disabled: standard Windows sleep",
+    toast_awake_err: "Failed to toggle keep-awake mode",
+    net_reconnecting: "Reconnecting network...",
+    net_online_fmt: "Online · {profile}",
+    net_offline_fmt: "Offline · {profile}",
+    tunnel_running: "Tunnel active",
+    tunnel_stopped: "Tunnel stopped",
+    tunnel_restarts_fmt: "{txt} (restarts: {count})",
+    vpn_active_hint: " · VPN active",
+    wifi_none: "No Wi-Fi profiles found",
+    wifi_current_fmt: "✓ {name} (current)",
+    toast_net_updated: "Network status updated",
+    toast_net_reconnecting: "Reconnecting internet and tunnel...",
+    toast_net_reconnect_sent: "Reconnect request sent (connection resetting)",
+    toast_select_wifi: "Select a Wi-Fi network from the list",
+    toast_switching_wifi: "Switching Wi-Fi to {profile}...",
+    toast_wifi_err: "Wi-Fi switch error: {err}",
+    toast_tunnel_restarting: "Cloudflare restarting, new URL will be sent to Telegram",
+    toast_tunnel_err: "Failed to restart tunnel",
+    toast_guard_on: "Auto-Reconnect enabled (24/7)",
+    toast_guard_off: "Auto-Reconnect paused",
+    toast_guard_err: "Failed to toggle Network Guard",
+    accounts_load_err: "Failed to load accounts: {err}",
+    accounts_empty: "No saved accounts. Tap Sign in with Google.",
+    account_active_badge: "● Active (IDE Quotas)",
+    account_saved_badge: "Saved",
+    switch_btn: "Switch",
+    remove_from_list_title: "Remove from list",
+    current_label: "Current",
+    switching_label: "Switching...",
+    toast_switching_auto: "Switching to {email}... Chat and task will resume automatically!",
+    toast_switching_manual: "Account {email} selected! Restarting IDE...",
+    launching_ide_label: "Starting IDE...",
+    restarting_ide_label: "Restarting IDE...",
+    waiting_cdp_label: "Waiting for IDE...",
+    restoring_chat_label: "Opening chat...",
+    continuing_task_label: "Resuming task...",
+    toast_profile_active: "Profile {email} is active, work continues!",
+    done_email_fmt: "Done: {email}",
+    switch_failed: "Failed to switch",
+    toast_net_err: "Network error: {err}",
+    confirm_delete_profile: "Delete profile {email}?",
+    toast_profile_deleted: "Profile {email} deleted.",
+    server_conn_err: "Server connection error",
+    toast_oauth_confirmed: "Google authorization confirmed! Saving account...",
+    toast_account_added: "Account {email} added to Antigravity!",
+    toast_auth_err: "Authorization error: {err}",
+    save_failed: "failed to save",
+    toast_save_err: "Save error: {err}",
+    toast_oauth_browser: "Opening Google OAuth in external browser...",
+    toast_oauth_url_err: "Failed to get OAuth URL",
+    toast_opened_pc_auth: "Google sign-in page opened on PC!",
+    open_failed: "failed to open",
+    toast_ide_started: "Antigravity started!",
+    confirm_restart_ide: "Restart Antigravity process on PC? Conversation will reopen automatically.",
+    toast_restart_done: "Restart completed!",
+    toast_restart_err: "Restart error: {err}",
+    invalid_code: "Invalid code",
+    logs_load_failed: "Failed to load logs.",
+    logs_load_err: "Failed to fetch logs: {err}",
+    toast_snapshot_fail: "Failed to capture screen snapshot",
+    toast_snapshot_saved: "Screenshot saved",
+    toast_snapshot_dl_err: "Snapshot download error: {err}",
+    toast_opened_chrome: "Opened in Chrome: {url}",
+    toast_url_err: "Failed to open URL",
+    toast_file_too_large: "File is too large (max 25 MB)",
+    toast_uploading_file: "Uploading file: {name}...",
+    toast_file_saved_pc: "File saved on PC!",
+    toast_file_save_err: "File save error: {err}",
+    toast_upload_fail: "Upload to PC failed: {err}",
+    toast_file_read_err: "Failed to read file on phone",
+    toast_pc_clip_empty: "PC clipboard is empty",
+    toast_copied_phone_clip: "Copied to phone clipboard!",
+    toast_clip_unavailable: "Clipboard unavailable in this context",
+    toast_copy_phone_err: "Failed to copy to phone",
+    toast_pasted_from_phone: "Pasted from phone!",
+    toast_phone_clip_empty: "Phone clipboard is empty",
+    toast_allow_clip_perm: "Allow clipboard access in browser",
+    unit_gb: "GB",
+    unit_mb: "MB",
+    default_macros: [
+      { name: "Continue", prompt: "Continue executing the task autonomously" },
+      { name: "Tests", prompt: "Run automated tests and verify the result" },
+      { name: "Git commit", prompt: "Create a git commit and push to origin main" },
+      { name: "Fix", prompt: "Fix the detected error and run tests" },
+      { name: "Logs & errors", prompt: "Check recent errors and server logs" },
+      { name: "Build APK", prompt: "Build the release APK and prepare a report" },
+      { name: "Minimize windows", prompt: "Minimize all windows on the desktop" }
+    ]
+  },
+  uk: {
+    all_conversations: "Усі діалоги",
+    open_conversations_menu: "Відкрити меню діалогів",
+    game_mode_pill_title: "Ігровий режим активний: захист від Alt-Tab і фризів",
+    game_label: "Гра",
+    laptop_battery: "Батарея ноутбука",
+    language_label: "Мова",
+    toggle_theme: "Перемкнути світлу/темну тему",
+    connection_settings: "Налаштування підключення",
+    settings: "Налаштування",
+    pc_offline_title: "ПК не відповідає на запити",
+    pc_offline_desc: "Різні мережі Wi-Fi або ПК вимкнено",
+    find_via_internet: "Знайти через інтернет",
+    ide_closed_title: "Antigravity на ПК не запущено",
+    ide_closed_desc: "Натисніть «Запустити» або надішліть повідомлення — IDE запуститься сама",
+    launch_btn: "Запустити",
+    open_conv_history: "Відкрити історію діалогів",
+    conv_loading: "Діалог...",
+    agent_status: "Статус агента",
+    agent_action: "Дія...",
+    agent_thinking: "Думає...",
+    agent_thinking_detail: "Обмірковує відповідь...",
+    agent_executing_detail: "Агент виконує завдання...",
+    search_in_chat: "Пошук у переписці",
+    create_new_chat: "Створити новий діалог",
+    chat_search_placeholder: "Знайти в поточному діалозі...",
+    empty_title: "Чим я можу допомогти?",
+    empty_desc: "Надсилайте запити, керуйте комп'ютером або прикріплюйте скриншоти для аналізу.",
+    agent_processing: "Агент обробляє запит...",
+    stop_agent_title: "Зупинити виконання агента",
+    stop_btn: "Стоп",
+    queued_title: "У черзі",
+    queued_subtitle: "Надішлються після відповіді",
+    queued_collapsed: "Згорнуто ({short}) • Натисніть ▾",
+    screenshot_word: "Скриншот",
+    message_word: "Повідомлення",
+    toggle_queue: "Згорнути/розгорнути чергу",
+    toggle_queue_aria: "Згорнути або розгорнути чергу",
+    add_macro_title: "Додати свій макрос",
+    add_macro_btn: "Макрос",
+    tap_fullscreen: "Натисніть для перегляду на весь екран",
+    remove_screenshot: "Видалити скриншот",
+    attachment_hint: "Натисніть, щоб відкрити на весь екран",
+    attach_title: "Вибрати скриншот або фото",
+    attach_aria: "Прикріпити",
+    capture_pc_title: "Зробити знімок екрана ПК",
+    capture_pc_aria: "Скриншот ПК",
+    ask_antigravity: "Запитати Antigravity...",
+    msg_to_queue: "Повідомлення в чергу...",
+    voice_title: "Голосове введення (диктування)",
+    voice_aria: "Диктування",
+    send_message: "Надіслати повідомлення",
+    add_to_queue: "Додати в чергу",
+    send_aria: "Надіслати",
+    game_mode_heading: "Ігровий режим (Не заважати грі)",
+    gm_auto: "Авто",
+    gm_always_on: "Завжди УВІМК",
+    gm_off: "ВИМК",
+    gm_shield_on: "ЗАХИСТ УВІМК",
+    gm_desc_default: "Автозахист: гучність, музика, яскравість, термінал і чат із ШІ працюють тихо у фоні — без Alt+Tab, втрати фокуса, просадок FPS і випадкових натискань тачпада.",
+    gm_desc_game: "Захист активний для {game}: чат із ШІ, гучність, музика й термінал працюють тихо без Alt+Tab і просадок FPS.",
+    gm_desc_forced: "Примусовий захист активний: чат із ШІ, гучність і музика працюють без Alt+Tab, фокус вікон і тачпад приглушено.",
+    quota_heading: "План і Ліміти Antigravity",
+    refresh_quotas: "Оновити квоти",
+    refresh_btn: "Оновити",
+    loading_profile: "Завантаження профілю...",
+    gemini_5h_label: "Gemini · 5-годинний ліміт",
+    gemini_weekly_label: "Gemini · Тижневий ліміт",
+    claude_gpt_label: "Claude & GPT · Квоти",
+    quota_reset_5h_default: "Повне скидання через ~4 год 20 хв",
+    quota_reset_weekly_default: "Повне скидання через ~4 дні",
+    claude_available: "Вільно (повний доступ)",
+    pct_remaining: "{pct}% залишок",
+    accounts_heading: "Акаунти Antigravity (Квоти й Ліміти)",
+    refresh_accounts: "Оновити список акаунтів",
+    accounts_desc: "Закінчилися ліміти? Перемкніть акаунт в 1 клік або увійдіть із телефона — Antigravity на ПК одразу підхопить новий профіль без втрати даних.",
+    loading_accounts: "Завантаження акаунтів...",
+    auto_continue_switch: "Автоматично продовжувати діалог після зміни акаунта",
+    sign_in_google: "Увійти в Google",
+    sign_in_on_pc: "Вхід на ПК",
+    launch_ide: "Запустити IDE",
+    restart_ide: "Перезапустити IDE",
+    manual_auth_toggle: "Ввести код авторизації вручну (якщо немає прямого редиректу)",
+    paste_auth_code: "Вставте код (4/0A...)",
+    ok_btn: "ОК",
+    volume_heading: "Гучність системи",
+    media_heading: "Керування медіа",
+    prev_track: "Попередній трек",
+    next_track: "Наступний трек",
+    power_heading: "Живлення, Екран і Запуск",
+    lock_pc: "Блок ПК",
+    screen_off: "Екран вимк",
+    sleep_pc: "Сон",
+    wake_pc: "Увімкнути ПК (WoL)",
+    shutdown_pc: "Вимкнути ПК",
+    restart_pc: "Перезавантажити ПК",
+    cancel_shutdown: "Скасувати вимк/ребут",
+    launch_antigravity_ide: "Запустити Antigravity IDE",
+    ide_active_label: "Antigravity активний (Фокус / Підняти)",
+    ide_closed_label: "Запустити Antigravity IDE (Зараз закрито)",
+    keep_awake_on: "Антисон (Caffeine): УВІМК",
+    keep_awake_off: "Антисон (Caffeine): ВИМК",
+    network_heading: "Мережа, Wi-Fi та Автореконект",
+    refresh_network_title: "Оновити статус мережі та Wi-Fi профілі",
+    status_btn: "Статус",
+    checking_network: "Перевірка мережі...",
+    tunnel_unknown: "Тунель: —",
+    network_guard_default: "Network Guard: моніторинг 24/7 активний",
+    reconnect_network: "Перепідключити інтернет (Wi-Fi + Тунель)",
+    wifi_profile_aria: "Wi-Fi профіль на ПК",
+    loading_wifi: "Завантаження Wi-Fi профілів...",
+    switch_wifi: "Змінити Wi-Fi",
+    restart_cloudflare: "Рестарт Cloudflare",
+    autoguard_on: "Автореконект: УВІМК",
+    autoguard_off: "Автореконект: ВИМК",
+    trackpad_heading: "Віртуальний тачпад і миша ПК",
+    trackpad_status: "Ведіть пальцем",
+    force_input_game: "Дозволити мишу й введення поверх Ігрового режиму",
+    trackpad_hint: "Ведіть пальцем для переміщення курсора миші",
+    mouse_left: "Лівий клік",
+    mouse_double: "2x Клік",
+    mouse_right: "Правий клік",
+    direct_type_placeholder: "Надрукувати текст в активне вікно...",
+    type_btn: "Ввід",
+    terminal_heading: "Термінал ноутбука (PowerShell)",
+    running_status: "Виконується...",
+    cmd_placeholder: "Команда: ipconfig, get-process, tasklist...",
+    run_btn: "Запуск",
+    cmd_output_label: "ВИВІД КОМАНДИ",
+    copy_btn: "Копіювати",
+    clear_btn: "Очистити",
+    process_heading: "Диспетчер процесів (Топ за RAM)",
+    refresh_processes: "Оновити процеси",
+    loading_processes: "Завантаження процесів...",
+    browser_heading: "Відкрити сайт або пошук на ПК",
+    web_search_placeholder: "URL або пошуковий запит...",
+    open_btn: "Відкрити",
+    server_logs_heading: "Логи сервера (server.log)",
+    refresh_logs: "Оновити журнал логів",
+    server_logs_placeholder: "Натисніть «Оновити» для читання останніх логів сервера",
+    hotkeys_heading: "Гарячі клавіші",
+    hotkey_close_title: "Закрити активне вікно",
+    hotkey_close: "Закрити",
+    hotkey_minimize_title: "Згорнути всі вікна",
+    hotkey_minimize: "Згорнути",
+    hotkey_switch_title: "Перемкнути вікно",
+    hotkey_window: "Вікно",
+    hotkey_tab_title: "Закрити вкладку браузера",
+    hotkey_tab: "Вкладка",
+    hotkey_fullscreen_title: "Повний екран",
+    hotkey_screen: "Екран",
+    hotkey_refresh_title: "Оновити сторінку",
+    cancel_btn: "Скасувати",
+    enter_key: "Ввід",
+    space_key: "Пробіл",
+    active_windows_heading: "Активні вікна і процеси",
+    refresh_windows_title: "Оновити список вікон",
+    loading_windows: "Завантаження списку вікон...",
+    steam_games_heading: "Ігри Steam",
+    apps_system_heading: "Програми та система",
+    ghost_idle_desc: "Фоновий idle ігор",
+    ghost_running_desc: "● ПРАЦЮЄ (Idle)",
+    steam_desc: "Ігровий клієнт",
+    telegram_desc: "Месенджер",
+    chrome_desc: "Браузер",
+    taskmgr_name: "Диспетчер завдань",
+    taskmgr_desc: "Процеси Windows",
+    explorer_name: "Провідник",
+    explorer_desc: "Файли Windows",
+    fs_heading: "Файловий менеджер ноутбука",
+    fs_pc_folders: "Теки ПК",
+    fs_root_folders: "Кореневі теки",
+    fs_up: "Вгору",
+    fs_upload_title: "Завантажити файл із телефона на ПК",
+    upload_btn: "Завантажити",
+    loading_folders: "Завантаження тек...",
+    telemetry_heading: "Апаратна телеметрія",
+    refresh_telemetry: "Оновити телеметрію",
+    cpu_label: "ПРОЦЕСОР (CPU)",
+    cpu_cores_default: "— ядер",
+    cpu_cores_fmt: "{cores} ядер",
+    ram_label: "ОЗП (RAM)",
+    ram_default: "0 / 0 ГБ",
+    gpu_label: "ВІДЕОКАРТА (GPU)",
+    vram_default: "VRAM: 0 / 0 МБ",
+    gpu_not_found: "Не виявлено",
+    gpu_unavailable: "GPU недоступний",
+    disk_c_label: "ДИСК C: (NVMe SSD)",
+    disk_d_label: "ДИСК D: (ДАНІ)",
+    disk_free_default: "Вільно 0 ГБ",
+    disk_free_fmt: "Вільно {free} з {total} ГБ",
+    ping_label: "МЕРЕЖА ТА ПІНГ (8.8.8.8)",
+    ping_online: "Онлайн",
+    ping_detail_default: "Пінг до серверів Google",
+    ping_excellent: "Відмінний",
+    ping_normal: "Нормальний",
+    ping_high: "Високий",
+    battery_label: "АКУМУЛЯТОР НОУТБУКА",
+    battery_ac_default: "Підключено до мережі 220V",
+    battery_ac_detail: "Живлення від розетки, вимкнення виключено",
+    battery_on_battery: "Робота від батареї (АКБ)",
+    battery_on_battery_detail: "Увага: живлення відключено! Заряд: {pct}%{mins}",
+    mins_short: " (~{mins} хв)",
+    screen_preview_heading: "Екран ПК (Live Preview)",
+    download_snapshot: "Завантажити знімок екрана",
+    refresh_snapshot: "Оновити знімок екрана",
+    snapshot_btn: "Знімок",
+    snapshot_placeholder: "Натисніть «Знімок», щоб побачити екран ПК",
+    active_window_heading: "Активне вікно на моніторі:",
+    clipboard_heading: "Буфер обміну ПК (Синхронізація)",
+    copy_clip_phone_title: "Скопіювати текст буфера ПК на телефон",
+    to_phone_btn: "На телефон",
+    clip_placeholder: "Натисніть «Оновити» для читання буфера ПК",
+    clip_input_placeholder: "Текст для буфера ПК...",
+    paste_phone_title: "Вставити з буфера телефона",
+    from_phone_btn: "З тел.",
+    send_btn: "Надіслати",
+    brightness_heading: "Яскравість екрана ноутбука",
+    brightness_eco: "0% (Еко)",
+    nav_chat: "Чат",
+    nav_controls: "Пульт",
+    nav_apps: "Запуск",
+    nav_monitor: "Монітор",
+    drawer_heading: "Історія діалогів",
+    close_menu: "Закрити меню",
+    new_conversation: "Новий діалог",
+    search_conversations: "Пошук по діалогах...",
+    loading_conversations: "Завантаження діалогів...",
+    settings_title: "Підключення до ПК",
+    settings_desc: "Вкажіть локальний IP або Cloudflare URL:",
+    settings_host_label: "Локальний IP або Cloudflare URL:",
+    settings_host_placeholder: "192.168.1.100 або https://xxxx.trycloudflare.com",
+    settings_port_label: "Порт HTTP (для локального IP):",
+    cloud_url_label: "Cloudflare URL (надходить у Telegram / Beacon):",
+    paste_btn: "Вставити",
+    download_apk_btn: "Завантажити свіжий PCRemote.apk",
+    save_btn: "Зберегти",
+    screenshot_title: "Знімок екрана",
+    zoom_out: "Зменшити",
+    zoom_reset: "Скинути масштаб (100%)",
+    zoom_in: "Збільшити",
+    close_preview: "Закрити перегляд",
+    zoom_hint: "Подвійний тап або зведення пальців для зуму",
+    // Dynamic JS strings
+    toast_reconnected_cf: "Зв'язок відновлено через Cloudflare!",
+    toast_reconnected_lan: "Зв'язок відновлено через локальний Wi-Fi!",
+    to_terminal_btn: "У термінал",
+    toast_copied_clip: "Скопійовано в буфер!",
+    toast_copy_failed: "Не вдалося скопіювати",
+    toast_pasted_terminal: "Вставлено в термінал ноутбука",
+    toast_msg_copied: "Повідомлення скопійовано в буфер!",
+    toast_code_copied: "Код скопійовано в буфер!",
+    toast_invalid_img: "Некоректний формат зображення",
+    toast_attach_image_hint: "Будь ласка, прикріпіть зображення (PNG, JPG, WEBP)",
+    toast_screenshot_attached: "Скриншот прикріплено!",
+    toast_capturing_screen: "Роблю знімок екрана ПК...",
+    src_desktop: "Робочий стіл ПК",
+    src_antigravity: "Вікно Antigravity",
+    toast_screenshot_ready: "Скриншот ({src}) готовий до надсилання!",
+    toast_screenshot_failed: "Не вдалося зробити скриншот: {err}",
+    toast_capture_error: "Помилка захоплення екрана: {err}",
+    err_word: "помилка",
+    toast_stopping_agent: "Зупинка виконання агента...",
+    toast_agent_stopped: "Агента успішно зупинено!",
+    toast_stop_failed: "Не вдалося зупинити: {err}",
+    btn_not_found: "кнопку не знайдено",
+    toast_stop_error: "Помилка зупинки: {err}",
+    notif_task_done: "Завдання успішно виконано!",
+    toast_task_done: "Завдання агента завершено!",
+    voice_listening: "Слухаю... Говоріть у мікрофон",
+    toast_voice_on: "Голосове введення увімкнено",
+    toast_mic_denied: "Дозвольте доступ до мікрофона в налаштуваннях застосунку",
+    toast_speech_err: "Помилка розпізнавання: {err}",
+    toast_voice_unsupported: "Голосове введення не підтримується на цьому пристрої",
+    capturing_screen_label: "Захоплення екрана ПК...",
+    capture_failed_label: "Не вдалося захопити екран",
+    snapshot_error_label: "Помилка отримання знімка",
+    edit_msg_placeholder: "Змінити текст повідомлення...",
+    toast_text_empty: "Текст не може бути порожнім",
+    img_no_text: "Зображення без тексту",
+    send_now_title: "Надіслати зараз",
+    edit_title: "Змінити",
+    delete_queue_title: "Видалити з черги",
+    toast_queue_deleted: "Повідомлення видалено з черги",
+    toast_queue_sent_now: "Повідомлення надіслано зараз!",
+    toast_queue_updated: "Повідомлення в черзі оновлено",
+    toast_action_error: "Помилка: {err}",
+    action_failed: "не вдалося виконати дію",
+    toast_queue_error: "Помилка черги: {err}",
+    screenshot_attached_badge: "Скриншот прикріплено",
+    copy_msg_title: "Скопіювати повідомлення",
+    toast_enter_msg_or_img: "Введіть текст повідомлення або прикріпіть скриншот",
+    queued_banner: "Додано в чергу Antigravity...",
+    sent_banner: "Передано в Antigravity. Очікування відповіді...",
+    toast_queued_ok: "Повідомлення в черзі Antigravity!",
+    toast_sent_ok: "Запит надіслано в IDE!",
+    send_failed: "Не вдалося надіслати",
+    toast_conn_error: "Помилка зв'язку: {err}",
+    conn_timeout: "Таймаут з'єднання",
+    yesterday_label: "Вчора",
+    new_conv_title: "Новий діалог",
+    conv_prefix: "Діалог {id}",
+    toast_pinned: "Діалог закріплено",
+    toast_unpinned: "Діалог відкріплено",
+    toast_pin_failed: "Не вдалося змінити статус закріплення",
+    agent_running_title: "Агент виконує завдання",
+    running_badge: "Працює",
+    pin_label: "Закріпити",
+    unpin_label: "Відкріпити",
+    nothing_found: "Нічого не знайдено",
+    no_saved_convs: "Немає збережених діалогів",
+    pinned_section: "Закріплені",
+    other_results: "Інші результати",
+    recent_section: "Нещодавні",
+    toast_switch_conv_err: "Помилка перемикання діалогу",
+    toast_new_conv_err: "Помилка створення чату",
+    pc_online: "ПК онлайн",
+    offline_label: "Офлайн",
+    gm_toast_auto: "Ігровий режим: АВТО (увімкнеться сам при запуску гри)",
+    gm_toast_on: "Ігровий режим: УВІМК (гру захищено від Alt-Tab і фризів)",
+    gm_toast_off: "Ігровий режим: ВИМК (усі дії без обмежень)",
+    gm_mode_updated: "Режим оновлено",
+    gm_toast_err: "Помилка налаштування Ігрового режиму",
+    toast_done_action: "Виконано: {action}",
+    gm_blocked_default: "Заблоковано Ігровим режимом",
+    toast_pc_conn_err: "Помилка зв'язку з ПК",
+    no_active_windows: "Немає активних видимих вікон",
+    focus_title: "Вивести на екран",
+    focus_btn: "Фокус",
+    close_win_title: "Закрити вікно",
+    toast_focused_win: "Фокус: {title}",
+    toast_closed_win: "Закрито: {title}",
+    windows_load_err: "Помилка отримання списку вікон",
+    pc_clip_empty: "(Буфер обміну ПК порожній)",
+    toast_clip_read: "Буфер ПК прочитано",
+    toast_clip_read_err: "Не вдалося прочитати буфер ПК",
+    toast_clip_sent: "Скопійовано в буфер ПК!",
+    toast_clip_send_err: "Помилка надсилання в буфер ПК",
+    pc_screen_modal_title: "Знімок екрана ПК",
+    toast_refreshing_snapshot: "Оновлення знімка екрана...",
+    pc_live_view_title: "Екран ПК (Live View)",
+    chat_screenshot_title: "Скриншот у чаті",
+    toast_telemetry_updated: "Телеметрію оновлено",
+    toast_wol_sent: "Magic Packet (WoL) надіслано на Wi-Fi і LAN! Чекаємо ПК...",
+    toast_wol_apk_only: "WoL доступний з Android APK в одній мережі Wi-Fi",
+    toast_ide_restarting: "Перезапускаємо Antigravity IDE...",
+    toast_ide_launching: "Запускаємо Antigravity IDE на ПК...",
+    toast_ide_ready: "Antigravity готовий до роботи!",
+    toast_ide_waiting: "Очікування запуску IDE...",
+    toast_ide_launch_err: "Помилка запуску IDE: {err}",
+    toast_searching_pc: "Шукаю активну адресу ПК...",
+    toast_connecting_cf: "Підключаюся через Cloudflare...",
+    toast_paste_cf_settings: "Вставте Cloudflare URL із Telegram у Налаштуваннях",
+    confirm_sleep: "УВАГА: Якщо ви їдете без ноутбука, у режимі сну зв'язок із ПК зникне, а розбудити його віддалено через інтернет без домашнього роутера буде неможливо.\n\nПеревести ПК у сон?",
+    confirm_shutdown: "Точно ПОВНІСТЮ ВИМКНУТИ комп'ютер?\n\nВ одній мережі Wi-Fi його можна розбудити кнопкою WoL (якщо увімкнено в BIOS), але віддалено через інтернет вимкнений ПК не увімкнеться.",
+    toast_shutdown_5s: "Вимкнення ПК через 5 сек... Натисніть «Скасувати», якщо передумали!",
+    confirm_restart: "Перезавантажити ПК? Сервер і Antigravity перезапустяться автоматично та відновлять зв'язок за 15-25 секунд.",
+    toast_restarting_pc: "Перезавантаження ПК... Сервер і Antigravity відновляться самі.",
+    toast_shutdown_cancelled: "Вимкнення / перезавантаження скасовано!",
+    toast_enter_url: "Введіть URL або пошуковий запит",
+    toast_opening_url: "Відкриваю на ПК: {q}",
+    toast_windows_updated: "Список вікон оновлено",
+    toast_cf_pasted: "Cloudflare URL вставлено в поле!",
+    toast_apk_downloading: "Завантаження PCRemote.apk почалося!",
+    toast_settings_saved: "Налаштування збережено. Перевірка зв'язку...",
+    cmd_starting: "Запуск команди...",
+    cmd_exit_code: "Код: {code}",
+    error_label: "Помилка",
+    unknown_error: "Невідома помилка",
+    net_failure: "Збій мережі",
+    toast_output_copied: "Вивід скопійовано в буфер",
+    gm_mouse_blocked: "Ігровий режим: мишу приглушено",
+    gm_click_blocked: "Ігровий режим: клік заблоковано",
+    gm_type_blocked: "Ігровий режим: введення тексту заблоковано",
+    toast_typed_ok: "Текст надруковано у вікно ПК",
+    toast_type_err: "Помилка введення: {err}",
+    proc_load_err: "Помилка отримання процесів",
+    proc_meta_fmt: "PID: {pid} • RAM: {mem} МБ • CPU: {cpu}%",
+    kill_proc_btn: "Завершити",
+    confirm_kill_proc: "Завершити процес {name} (PID: {pid})?",
+    toast_proc_killed: "Процес {name} завершено",
+    kill_failed: "Не вдалося завершити",
+    proc_fetch_fail: "Збій завантаження процесів",
+    loading_files: "Завантаження файлів...",
+    folder_read_err: "Помилка читання теки",
+    folder_empty: "Тека порожня",
+    folder_word: "Тека",
+    read_fail_fmt: "Збій читання: {err}",
+    bytes_units: ["Б", "КБ", "МБ", "ГБ"],
+    toast_brightness: "Яскравість екрана: {level}%",
+    toast_brightness_err: "Помилка зміни яскравості: {err}",
+    delete_macro_title: "Видалити макрос",
+    toast_macro_deleted: "Макрос видалено",
+    prompt_macro_name: "Назва кнопки макроса (наприклад, 'Тести'):",
+    prompt_macro_text: "Текст промпта для '{name}':",
+    toast_macro_added: "Макрос '{name}' додано!",
+    toast_awake_on: "Антисон увімкнено: ПК не засне!",
+    toast_awake_off: "Антисон вимкнено: стандартний сон Windows",
+    toast_awake_err: "Помилка перемикання режиму сну",
+    net_reconnecting: "Перепідключення мережі...",
+    net_online_fmt: "Інтернет ОК · {profile}",
+    net_offline_fmt: "Немає інтернету · {profile}",
+    tunnel_running: "Тунель активний",
+    tunnel_stopped: "Тунель зупинено",
+    tunnel_restarts_fmt: "{txt} (рестартів: {count})",
+    vpn_active_hint: " · VPN активний",
+    wifi_none: "Wi-Fi профілі не знайдено",
+    wifi_current_fmt: "✓ {name} (поточна)",
+    toast_net_updated: "Статус мережі оновлено",
+    toast_net_reconnecting: "Перепідключаю інтернет і тунель...",
+    toast_net_reconnect_sent: "Запит на реконект надіслано (зв'язок скидається)",
+    toast_select_wifi: "Виберіть Wi-Fi мережу зі списку",
+    toast_switching_wifi: "Перемикаю Wi-Fi на {profile}...",
+    toast_wifi_err: "Помилка зміни Wi-Fi: {err}",
+    toast_tunnel_restarting: "Cloudflare перезапускається, нове посилання надійде в TG",
+    toast_tunnel_err: "Помилка перезапуску тунелю",
+    toast_guard_on: "Автореконект увімкнено (24/7)",
+    toast_guard_off: "Автореконект поставлено на паузу",
+    toast_guard_err: "Помилка перемикання Network Guard",
+    accounts_load_err: "Не вдалося завантажити акаунти: {err}",
+    accounts_empty: "Немає збережених акаунтів. Натисніть «Увійти в Google».",
+    account_active_badge: "● Активний (Квоти IDE)",
+    account_saved_badge: "Збережено",
+    switch_btn: "Перемкнути",
+    remove_from_list_title: "Видалити зі списку",
+    current_label: "Поточний",
+    switching_label: "Перемикання...",
+    toast_switching_auto: "Перемикаємо на {email}... Діалог і завдання підхопляться самі!",
+    toast_switching_manual: "Акаунт {email} вибрано! Перезапускаємо IDE...",
+    launching_ide_label: "Запуск IDE...",
+    restarting_ide_label: "Рестарт IDE...",
+    waiting_cdp_label: "Чекаємо IDE...",
+    restoring_chat_label: "Відкриваємо чат...",
+    continuing_task_label: "Запускаємо завдання...",
+    toast_profile_active: "Профіль {email} активний, робота триває!",
+    done_email_fmt: "Готово: {email}",
+    switch_failed: "Не вдалося перемкнути",
+    toast_net_err: "Помилка мережі: {err}",
+    confirm_delete_profile: "Видалити профіль {email}?",
+    toast_profile_deleted: "Профіль {email} видалено.",
+    server_conn_err: "Помилка підключення до сервера",
+    toast_oauth_confirmed: "Авторизацію в Google підтверджено! Зберігаємо акаунт...",
+    toast_account_added: "Акаунт {email} успішно додано в Antigravity!",
+    toast_auth_err: "Помилка авторизації: {err}",
+    save_failed: "не вдалося зберегти",
+    toast_save_err: "Помилка збереження: {err}",
+    toast_oauth_browser: "Відкриваємо Google OAuth у зовнішньому браузері...",
+    toast_oauth_url_err: "Не вдалося отримати OAuth URL",
+    toast_opened_pc_auth: "Сторінку входу в Google відкрито на ПК!",
+    open_failed: "не вдалося відкрити",
+    toast_ide_started: "Antigravity запущено!",
+    confirm_restart_ide: "Перезапустити процес Antigravity на ПК? Діалог автоматично відкриється знову.",
+    toast_restart_done: "Перезапуск завершено!",
+    toast_restart_err: "Помилка перезапуску: {err}",
+    invalid_code: "Невірний код",
+    logs_load_failed: "Не вдалося завантажити логи.",
+    logs_load_err: "Помилка отримання логів: {err}",
+    toast_snapshot_fail: "Не вдалося отримати знімок екрана",
+    toast_snapshot_saved: "Скриншот збережено",
+    toast_snapshot_dl_err: "Помилка завантаження знімка: {err}",
+    toast_opened_chrome: "Відкрито в Chrome: {url}",
+    toast_url_err: "Помилка запуску URL",
+    toast_file_too_large: "Файл завеликий (макс 25 МБ)",
+    toast_uploading_file: "Завантаження файлу: {name}...",
+    toast_file_saved_pc: "Файл успішно збережено на ПК!",
+    toast_file_save_err: "Помилка збереження файлу: {err}",
+    toast_upload_fail: "Збій завантаження на ПК: {err}",
+    toast_file_read_err: "Помилка читання файлу на телефоні",
+    toast_pc_clip_empty: "Буфер ПК порожній",
+    toast_copied_phone_clip: "Текст скопійовано в буфер телефона!",
+    toast_clip_unavailable: "Буфер недоступний у цьому контексті",
+    toast_copy_phone_err: "Не вдалося скопіювати на телефон",
+    toast_pasted_from_phone: "Вставлено з телефона!",
+    toast_phone_clip_empty: "Буфер телефона порожній",
+    toast_allow_clip_perm: "Дозвольте доступ до буфера в браузері",
+    unit_gb: "ГБ",
+    unit_mb: "МБ",
+    default_macros: [
+      { name: "Продовжуй", prompt: "Продовжуй виконання завдання автономно" },
+      { name: "Тести", prompt: "Запусти автоматичні тести та перевір результат" },
+      { name: "Git commit", prompt: "Зроби git commit та запуш в origin main" },
+      { name: "Виправ", prompt: "Виправ знайдену помилку та протестуй" },
+      { name: "Логи й помилки", prompt: "Перевір останні помилки та логи сервера" },
+      { name: "Збірка APK", prompt: "Збери релізний APK та підготуй звіт" },
+      { name: "Згорни вікна", prompt: "Згорни всі вікна на робочому столі" }
+    ]
+  }
+};
+
+function normalizeLang(raw) {
+  return SUPPORTED_LANGS.includes(raw) ? raw : "en";
+}
+
+function getCurrentLang() {
+  try {
+    return normalizeLang(localStorage.getItem(LANG_STORAGE_KEY));
+  } catch (e) {
+    return "en";
+  }
+}
+
+let currentLang = getCurrentLang();
+
+function t(key, vars = null) {
+  const dict = I18N[currentLang] || I18N.en;
+  let val = dict[key];
+  if (val === undefined) val = I18N.en[key];
+  if (val === undefined) return key;
+  if (typeof val === "string" && vars) {
+    for (const [k, v] of Object.entries(vars)) {
+      val = val.replaceAll(`{${k}}`, String(v));
+    }
+  }
+  return val;
+}
+
+function applyTheme(theme) {
+  const normalized = theme === "light" ? "light" : "dark";
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, normalized);
+  } catch (e) {}
+  document.documentElement.dataset.theme = normalized;
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute("content", normalized === "light" ? "#FFFFFF" : "#09090b");
+  const sun = document.getElementById("themeIconSun");
+  const moon = document.getElementById("themeIconMoon");
+  if (sun && moon) {
+    sun.style.display = normalized === "light" ? "block" : "none";
+    moon.style.display = normalized === "light" ? "none" : "block";
+  }
+}
+
+function applyLanguage(lang) {
+  currentLang = normalizeLang(lang);
+  try {
+    localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+  } catch (e) {}
+  document.documentElement.lang = currentLang;
+
+  document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-lang-btn") === currentLang);
+  });
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (key) el.textContent = t(key);
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    if (key) el.setAttribute("placeholder", t(key));
+  });
+  document.querySelectorAll("[data-i18n-title]").forEach(el => {
+    const key = el.getAttribute("data-i18n-title");
+    if (key) el.setAttribute("title", t(key));
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+    const key = el.getAttribute("data-i18n-aria");
+    if (key) el.setAttribute("aria-label", t(key));
+  });
+
+  if (typeof speechRecognizer !== "undefined" && speechRecognizer) {
+    speechRecognizer.lang = currentLang === "uk" ? "uk-UA" : "en-US";
+  }
+  if (typeof renderCustomMacros === "function") renderCustomMacros();
+  if (typeof updateActiveConvTitle === "function") updateActiveConvTitle(currentConvId);
+  if (typeof updateKeepAwakeUI === "function") updateKeepAwakeUI(isKeepAwakeActive);
+  if (typeof updateAutoGuardUI === "function") updateAutoGuardUI(isNetworkAutoGuardActive);
+  if (typeof updateSendButtonState === "function") updateSendButtonState();
+  if (typeof renderQueuedMessages === "function") renderQueuedMessages(true);
+  if (typeof renderDrawerList === "function") {
+    const searchInput = document.getElementById("drawerSearchInput");
+    renderDrawerList(searchInput ? searchInput.value : "");
+  }
+  if (typeof lastMessageCount !== "undefined" && lastMessageCount > 0 && typeof fetchChat === "function") {
+    isSwitchingConv = true;
+    fetchChat(false).finally(() => { isSwitchingConv = false; });
+  }
+}
+
+function initLanguageAndTheme() {
+  let savedTheme = "dark";
+  try {
+    savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "dark";
+  } catch (e) {}
+  applyTheme(savedTheme);
+  applyLanguage(getCurrentLang());
+
+  document.querySelectorAll("[data-lang-btn]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      haptic(15);
+      applyLanguage(btn.getAttribute("data-lang-btn"));
+    });
+  });
+
+  const btnTheme = document.getElementById("btnThemeToggle");
+  if (btnTheme) {
+    btnTheme.addEventListener("click", () => {
+      haptic(15);
+      const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+      applyTheme(next);
+    });
+  }
+}
 
 // Global Configuration & State (placeholders below are injected in-memory only during APK build)
 const BUNDLED_CLOUD_URL = "__PC_REMOTE_BUNDLED_CLOUD_URL__";
@@ -349,9 +1446,9 @@ async function apiCall(path, method = "GET", body = null) {
             if (cand.isCloud) {
               cloudUrl = cand.host;
               localStorage.setItem("pc_remote_cloud_url", cand.host);
-              showToast("🌐 Связь восстановлена через Cloudflare!");
+              showToast(t("toast_reconnected_cf"));
             } else {
-              showToast("📶 Связь восстановлена по локальному Wi-Fi!");
+              showToast(t("toast_reconnected_lan"));
             }
             return await retryRes.json();
           }
@@ -430,8 +1527,8 @@ function renderMarkdown(md) {
         <div class="code-header" style="display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; background: #1c1c1f; border-bottom: 1px solid #27272a; border-radius: 6px 6px 0 0; font-size: 11px; color: #a1a1aa;">
           <span class="code-lang">${escapeHtml(item.lang)}</span>
           <div>
-            <button class="btn-send-to-terminal" data-code="${encodeURIComponent(item.code)}" style="background: transparent; border: 1px solid #27272a; color: #34d399; font-size: 11px; padding: 2px 6px; border-radius: 4px; cursor: pointer; margin-right: 6px;">В терминал</button>
-            <button class="btn-copy-code" data-code="${encodeURIComponent(item.code)}" style="background: transparent; border: 1px solid #27272a; color: #f4f4f5; font-size: 11px; padding: 2px 6px; border-radius: 4px; cursor: pointer;">Скопировать</button>
+            <button class="btn-send-to-terminal" data-code="${encodeURIComponent(item.code)}" style="background: transparent; border: 1px solid #27272a; color: #34d399; font-size: 11px; padding: 2px 6px; border-radius: 4px; cursor: pointer; margin-right: 6px;">${escapeHtml(t("to_terminal_btn"))}</button>
+            <button class="btn-copy-code" data-code="${encodeURIComponent(item.code)}" style="background: transparent; border: 1px solid #27272a; color: #f4f4f5; font-size: 11px; padding: 2px 6px; border-radius: 4px; cursor: pointer;">${escapeHtml(t("copy_btn"))}</button>
           </div>
         </div>
         <pre style="margin: 0; padding: 10px; background: #141416; border-radius: 0 0 6px 6px; overflow-x: auto;"><code>${escapedCode}</code></pre>
@@ -444,20 +1541,21 @@ function renderMarkdown(md) {
 }
 
 // --- UNIFIED CLIPBOARD COPY HELPER ---
-function copyTextToClipboard(text, customToastMsg = "📋 Скопировано в буфер!") {
+function copyTextToClipboard(text, customToastMsg = null) {
+  const toastMsg = customToastMsg || t("toast_copied_clip");
   if (!text) return;
   haptic(20);
   if (window.AndroidBridge && typeof window.AndroidBridge.copyToClipboard === "function") {
     window.AndroidBridge.copyToClipboard(text);
-    showToast(customToastMsg);
+    showToast(toastMsg);
     return;
   }
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(() => {
-      showToast(customToastMsg);
-    }).catch(() => fallbackCopyText(text, customToastMsg));
+      showToast(toastMsg);
+    }).catch(() => fallbackCopyText(text, toastMsg));
   } else {
-    fallbackCopyText(text, customToastMsg);
+    fallbackCopyText(text, toastMsg);
   }
 }
 
@@ -475,7 +1573,7 @@ function fallbackCopyText(text, customToastMsg) {
     document.body.removeChild(ta);
     showToast(customToastMsg);
   } catch (e) {
-    showToast("Не удалось скопировать");
+    showToast(t("toast_copy_failed"));
   }
 }
 
@@ -495,7 +1593,7 @@ document.addEventListener("click", (e) => {
         cmdInput.focus();
       }, 100);
     }
-    showToast("✓ Вставлено в терминал ноутбука");
+    showToast(t("toast_pasted_terminal"));
     return;
   }
 
@@ -503,7 +1601,7 @@ document.addEventListener("click", (e) => {
   if (copyMsgBtn) {
     const raw = decodeURIComponent(copyMsgBtn.getAttribute("data-raw-msg") || "");
     if (raw) {
-      copyTextToClipboard(raw, "📋 Сообщение скопировано в буфер!");
+      copyTextToClipboard(raw, t("toast_msg_copied"));
     }
     return;
   }
@@ -512,7 +1610,7 @@ document.addEventListener("click", (e) => {
   if (copyCodeBtn) {
     const code = decodeURIComponent(copyCodeBtn.getAttribute("data-code") || "");
     if (code) {
-      copyTextToClipboard(code, "📋 Код скопирован в буфер!");
+      copyTextToClipboard(code, t("toast_code_copied"));
     }
     return;
   }
@@ -525,7 +1623,7 @@ function isSafeImageDataUrl(dataUrl) {
 
 function attachBase64Image(dataUrl, fileName = "screenshot.jpg") {
   if (!isSafeImageDataUrl(dataUrl)) {
-    showToast("Некорректный формат изображения");
+    showToast(t("toast_invalid_img"));
     return;
   }
   currentAttachedImage = dataUrl;
@@ -545,13 +1643,13 @@ function attachBase64Image(dataUrl, fileName = "screenshot.jpg") {
 
 function attachImageFile(file) {
   if (!file || !file.type || !file.type.startsWith("image/")) {
-    showToast("Пожалуйста, прикрепите изображение (PNG, JPG, WEBP)");
+    showToast(t("toast_attach_image_hint"));
     return;
   }
   const reader = new FileReader();
   reader.onload = (e) => {
     attachBase64Image(e.target.result, file.name || "screenshot.png");
-    showToast("📸 Скриншот прикреплен!");
+    showToast(t("toast_screenshot_attached"));
   };
   reader.readAsDataURL(file);
 }
@@ -571,18 +1669,18 @@ function clearAttachedImage() {
 // 1. Capture PC Screenshot into Composer (+ fallback to CDP workspace)
 async function capturePCScreen() {
   haptic(30);
-  showToast("📸 Делаю снимок экрана ПК...");
+  showToast(t("toast_capturing_screen"));
   try {
     const res = await apiCall("/api/pc/screenshot");
     if (res && res.status === "ok" && res.image) {
-      const srcName = res.source === "desktop" ? "Рабочий стол ПК" : "Окно Antigravity";
+      const srcName = res.source === "desktop" ? t("src_desktop") : t("src_antigravity");
       attachBase64Image(res.image, `pc_${res.source}.jpg`);
-      showToast(`📸 Скриншот (${srcName}) готов к отправке!`);
+      showToast(t("toast_screenshot_ready", { src: srcName }));
     } else {
-      showToast("Не удалось сделать скриншот: " + (res?.message || "ошибка"));
+      showToast(t("toast_screenshot_failed", { err: res?.message || t("err_word") }));
     }
   } catch (e) {
-    showToast("Ошибка при захвате экрана: " + e.message);
+    showToast(t("toast_capture_error", { err: e.message }));
   }
 }
 
@@ -786,7 +1884,7 @@ function initZoomGestures() {
 }
 
 // Fullscreen Image Preview Modal
-function openImageModal(imgSrc, title = "Снимок экрана") {
+function openImageModal(imgSrc, title = null) {
   if (!imgSrc) return;
   haptic(15);
   const modal = document.getElementById("imageModal");
@@ -795,7 +1893,7 @@ function openImageModal(imgSrc, title = "Снимок экрана") {
   if (!modal || !modalImg) return;
 
   modalImg.src = imgSrc;
-  if (modalTitle) modalTitle.textContent = title;
+  if (modalTitle) modalTitle.textContent = title || t("screenshot_title");
   resetZoom(false);
   modal.style.display = "flex";
   showZoomHint();
@@ -815,7 +1913,7 @@ async function stopAgentExecution() {
   haptic(40);
   const btn = document.getElementById("btnStopExecution");
   if (btn) btn.disabled = true;
-  showToast("🛑 Остановка выполнения агента...");
+  showToast(t("toast_stopping_agent"));
 
   try {
     const res = await apiCall("/api/antigravity/stop", "POST", {
@@ -823,17 +1921,17 @@ async function stopAgentExecution() {
     });
     if (res && res.status === "ok" && res.result && res.result.clicked) {
       userIsAwaitingResponse = false;
-      showToast("🛑 Агент успешно остановлен!");
+      showToast(t("toast_agent_stopped"));
       const activityBanner = document.getElementById("agentActivityBanner");
       if (activityBanner) activityBanner.style.display = "none";
       currentAgentStatus = "idle";
       updateSendButtonState();
       setTimeout(() => fetchChat(false), 500);
     } else {
-      showToast("Не удалось остановить: " + (res?.result?.message || res?.message || "кнопка не найдена"));
+      showToast(t("toast_stop_failed", { err: res?.result?.message || res?.message || t("btn_not_found") }));
     }
   } catch (e) {
-    showToast("Ошибка остановки: " + e.message);
+    showToast(t("toast_stop_error", { err: e.message }));
   } finally {
     if (btn) btn.disabled = false;
   }
@@ -844,15 +1942,15 @@ function notifyTaskCompleted() {
   haptic([80, 50, 100]);
   try {
     if (window.AndroidBridge && typeof window.AndroidBridge.showNotification === "function") {
-      window.AndroidBridge.showNotification("Antigravity IDE", "✅ Задача успешно выполнена!");
+      window.AndroidBridge.showNotification("Antigravity IDE", t("notif_task_done"));
     } else if ("Notification" in window && Notification.permission === "granted") {
       new Notification("Antigravity IDE", {
-        body: "✅ Задача успешно выполнена!",
+        body: t("notif_task_done"),
         icon: "icon-192.png"
       });
     }
   } catch (e) {}
-  showToast("🔔 Задача агента завершена!");
+  showToast(t("toast_task_done"));
 }
 
 // 4. Voice Input (Dictation) via Web Speech API
@@ -864,7 +1962,7 @@ function initVoiceInput() {
   if (!SpeechRecognition) return null;
 
   const recognizer = new SpeechRecognition();
-  recognizer.lang = "ru-RU";
+  recognizer.lang = currentLang === "uk" ? "uk-UA" : "en-US";
   recognizer.continuous = true;
   recognizer.interimResults = true;
 
@@ -878,9 +1976,9 @@ function initVoiceInput() {
     if (btn) btn.classList.add("recording");
     if (input) {
       baseText = input.value.trim() ? input.value.trim() + " " : "";
-      input.setAttribute("placeholder", "Слушаю... Говорите в микрофон");
+      input.setAttribute("placeholder", t("voice_listening"));
     }
-    showToast("🎤 Голосовой ввод включен");
+    showToast(t("toast_voice_on"));
   };
 
   recognizer.onresult = (event) => {
@@ -902,9 +2000,9 @@ function initVoiceInput() {
     console.warn("Speech error:", event.error);
     stopVoiceInput();
     if (event.error === "not-allowed") {
-      showToast("Разрешите доступ к микрофону в настройках приложения");
+      showToast(t("toast_mic_denied"));
     } else if (event.error !== "no-speech") {
-      showToast("Ошибка распознавания: " + event.error);
+      showToast(t("toast_speech_err", { err: event.error }));
     }
   };
 
@@ -918,7 +2016,7 @@ function initVoiceInput() {
 function toggleVoiceInput() {
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRecognition) {
-    showToast("Голосовой ввод не поддерживается на этом устройстве");
+    showToast(t("toast_voice_unsupported"));
     return;
   }
 
@@ -934,6 +2032,7 @@ function startVoiceInput() {
     speechRecognizer = initVoiceInput();
   }
   if (speechRecognizer) {
+    speechRecognizer.lang = currentLang === "uk" ? "uk-UA" : "en-US";
     try {
       speechRecognizer.start();
     } catch (e) {
@@ -950,7 +2049,7 @@ function stopVoiceInput() {
   const btn = document.getElementById("btnVoiceInput");
   const input = document.getElementById("promptInput");
   if (btn) btn.classList.remove("recording");
-  if (input) input.setAttribute("placeholder", "Спросить Antigravity...");
+  if (input) input.setAttribute("placeholder", t("ask_antigravity"));
   if (speechRecognizer) {
     try { speechRecognizer.stop(); } catch (e) {}
   }
@@ -990,13 +2089,14 @@ function updateBatteryDisplay(battery) {
     bFill.style.backgroundColor = plugged ? "#10B981" : (pct < 25 ? "#EF4444" : "#F59E0B");
   }
   if (bStatus) {
-    bStatus.textContent = plugged ? "⚡ Подключено к сети 220V" : "⚠️ Работа от батареи (АКБ)";
+    bStatus.textContent = plugged ? t("battery_ac_default") : t("battery_on_battery");
     bStatus.style.color = plugged ? "#10B981" : "#EF4444";
   }
   if (bDetail) {
+    const minsStr = battery.secs_left ? t("mins_short", { mins: Math.round(battery.secs_left / 60) }) : "";
     bDetail.textContent = plugged
-      ? "Питание от розетки, отключение исключено"
-      : `Внимание: провод отключен! Заряд: ${pct}%${battery.secs_left ? ` (~${Math.round(battery.secs_left / 60)} мин)` : ""}`;
+      ? t("battery_ac_detail")
+      : t("battery_on_battery_detail", { pct, mins: minsStr });
   }
 }
 
@@ -1018,7 +2118,7 @@ async function pollTelemetry() {
     if (data.cpu) {
       if (cpuStat) cpuStat.textContent = `${data.cpu.percent}%`;
       if (cpuFill) cpuFill.style.width = `${Math.min(data.cpu.percent, 100)}%`;
-      if (cpuCores) cpuCores.textContent = `${data.cpu.cores} ядер`;
+      if (cpuCores) cpuCores.textContent = t("cpu_cores_fmt", { cores: data.cpu.cores });
     }
 
     // RAM
@@ -1028,7 +2128,7 @@ async function pollTelemetry() {
     if (data.ram) {
       if (ramStat) ramStat.textContent = `${data.ram.percent}%`;
       if (ramFill) ramFill.style.width = `${Math.min(data.ram.percent, 100)}%`;
-      if (ramDetail) ramDetail.textContent = `${data.ram.used_gb} / ${data.ram.total_gb} ГБ`;
+      if (ramDetail) ramDetail.textContent = `${data.ram.used_gb} / ${data.ram.total_gb} ${t("unit_gb")}`;
     }
 
     // GPU
@@ -1045,12 +2145,12 @@ async function pollTelemetry() {
         gpuTemp.style.color = data.gpu.temp_c > 80 ? "#EF4444" : (data.gpu.temp_c > 68 ? "#F59E0B" : "#10B981");
       }
       if (gpuName) gpuName.textContent = data.gpu.name || "NVIDIA RTX 2050";
-      if (gpuVram) gpuVram.textContent = `VRAM: ${data.gpu.vram_used_mb} / ${data.gpu.vram_total_mb} МБ`;
+      if (gpuVram) gpuVram.textContent = `VRAM: ${data.gpu.vram_used_mb} / ${data.gpu.vram_total_mb} ${t("unit_mb")}`;
     } else {
       if (gpuStat) gpuStat.textContent = "—";
-      if (gpuName) gpuName.textContent = "Не обнаружено";
+      if (gpuName) gpuName.textContent = t("gpu_not_found");
       if (gpuTemp) gpuTemp.textContent = "—";
-      if (gpuVram) gpuVram.textContent = "GPU недоступен";
+      if (gpuVram) gpuVram.textContent = t("gpu_unavailable");
     }
 
     // DISK C:
@@ -1060,7 +2160,7 @@ async function pollTelemetry() {
     if (data.disk) {
       if (diskStat) diskStat.textContent = `${data.disk.percent}%`;
       if (diskFill) diskFill.style.width = `${Math.min(data.disk.percent, 100)}%`;
-      if (diskDetail) diskDetail.textContent = `Свободно ${data.disk.free_gb} из ${data.disk.total_gb} ГБ`;
+      if (diskDetail) diskDetail.textContent = t("disk_free_fmt", { free: data.disk.free_gb, total: data.disk.total_gb });
     }
 
     // Ping check
@@ -1077,7 +2177,7 @@ async function loadMonitorScreenshot() {
   const img = document.getElementById("screenPreviewImg");
   try {
     const span = ph ? ph.querySelector("span") : null;
-    if (span) span.textContent = "Захват экрана ПК...";
+    if (span) span.textContent = t("capturing_screen_label");
     const res = await apiCall("/api/pc/screenshot");
     if (res && res.status === "ok" && res.image) {
       currentMonitorScreenshot = res.image;
@@ -1087,11 +2187,11 @@ async function loadMonitorScreenshot() {
       }
       if (ph) ph.style.display = "none";
     } else {
-      if (span) span.textContent = "Не удалось захватить экран";
+      if (span) span.textContent = t("capture_failed_label");
     }
   } catch (e) {
     const span = ph ? ph.querySelector("span") : null;
-    if (span) span.textContent = "Ошибка получения снимка";
+    if (span) span.textContent = t("snapshot_error_label");
   }
 }
 
@@ -1110,15 +2210,15 @@ function updateSendButtonState() {
   // Antigravity Queue Mode: adjust input placeholder and button tooltip
   const isAgentBusy = (currentAgentStatus === "executing" || currentAgentStatus === "thinking");
   if (isAgentBusy) {
-    if (input && (!input.value || input.placeholder === "Спросить Antigravity...")) {
-      input.placeholder = "Сообщение в очередь...";
+    if (input) {
+      input.placeholder = t("msg_to_queue");
     }
-    btn.setAttribute("title", "Добавить в очередь");
+    btn.setAttribute("title", t("add_to_queue"));
   } else {
-    if (input && input.placeholder === "Сообщение в очередь...") {
-      input.placeholder = "Спросить Antigravity...";
+    if (input) {
+      input.placeholder = t("ask_antigravity");
     }
-    btn.setAttribute("title", "Отправить сообщение");
+    btn.setAttribute("title", t("send_message"));
   }
 }
 
@@ -1211,11 +2311,11 @@ function renderQueuedMessages(forceRender = false) {
 
   if (subEl) {
     if (isExpanded) {
-      subEl.textContent = "Отправятся после ответа";
+      subEl.textContent = t("queued_subtitle");
     } else {
-      const firstPreview = (items[0].text || (items[0].has_media ? "Скриншот" : "Сообщение")).trim();
+      const firstPreview = (items[0].text || (items[0].has_media ? t("screenshot_word") : t("message_word"))).trim();
       const short = firstPreview.length > 28 ? firstPreview.slice(0, 28) + "…" : firstPreview;
-      subEl.textContent = `Свёрнуто (${short}) • Нажми ▾`;
+      subEl.textContent = t("queued_collapsed", { short });
     }
   }
 
@@ -1224,7 +2324,7 @@ function renderQueuedMessages(forceRender = false) {
     return;
   }
 
-  const renderKey = JSON.stringify(items.map(i => [i.index, i.text, i.has_media, i.optimistic])) + `|${editingQueueIndex}|${isExpanded}`;
+  const renderKey = JSON.stringify(items.map(i => [i.index, i.text, i.has_media, i.optimistic])) + `|${editingQueueIndex}|${isExpanded}|${currentLang}`;
   if (!forceRender && renderKey === lastQueueRenderKey) {
     return;
   }
@@ -1242,7 +2342,7 @@ function renderQueuedMessages(forceRender = false) {
       const ta = document.createElement("textarea");
       ta.className = "queued-edit-input";
       ta.value = item.text;
-      ta.placeholder = "Изменить текст сообщения...";
+      ta.placeholder = t("edit_msg_placeholder");
 
       const btns = document.createElement("div");
       btns.className = "queued-edit-buttons";
@@ -1250,7 +2350,7 @@ function renderQueuedMessages(forceRender = false) {
       const btnCancel = document.createElement("button");
       btnCancel.type = "button";
       btnCancel.className = "btn-queue-edit-cancel";
-      btnCancel.textContent = "Отмена";
+      btnCancel.textContent = t("cancel_btn");
       btnCancel.addEventListener("click", () => {
         haptic(15);
         editingQueueIndex = null;
@@ -1260,11 +2360,11 @@ function renderQueuedMessages(forceRender = false) {
       const btnSave = document.createElement("button");
       btnSave.type = "button";
       btnSave.className = "btn-queue-edit-save";
-      btnSave.textContent = "Сохранить";
+      btnSave.textContent = t("save_btn");
       btnSave.addEventListener("click", async () => {
         const updated = ta.value.trim();
         if (!updated) {
-          showToast("Текст не может быть пустым");
+          showToast(t("toast_text_empty"));
           return;
         }
         btnSave.disabled = true;
@@ -1304,7 +2404,7 @@ function renderQueuedMessages(forceRender = false) {
     }
     const textEl = document.createElement("span");
     textEl.className = "queued-msg-text" + (item.text ? "" : " empty");
-    textEl.textContent = item.text || "Изображение без текста";
+    textEl.textContent = item.text || t("img_no_text");
     content.appendChild(textEl);
 
     const actions = document.createElement("div");
@@ -1313,7 +2413,7 @@ function renderQueuedMessages(forceRender = false) {
     const btnSendNow = document.createElement("button");
     btnSendNow.type = "button";
     btnSendNow.className = "btn-queue-action send-now";
-    btnSendNow.title = "Отправить сейчас";
+    btnSendNow.title = t("send_now_title");
     btnSendNow.disabled = item.optimistic || !item.can_send_now;
     btnSendNow.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>`;
     btnSendNow.addEventListener("click", () => {
@@ -1324,7 +2424,7 @@ function renderQueuedMessages(forceRender = false) {
     const btnEdit = document.createElement("button");
     btnEdit.type = "button";
     btnEdit.className = "btn-queue-action edit";
-    btnEdit.title = "Изменить";
+    btnEdit.title = t("edit_title");
     btnEdit.disabled = item.optimistic || !item.can_edit;
     btnEdit.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>`;
     btnEdit.addEventListener("click", () => {
@@ -1337,7 +2437,7 @@ function renderQueuedMessages(forceRender = false) {
     const btnDel = document.createElement("button");
     btnDel.type = "button";
     btnDel.className = "btn-queue-action delete";
-    btnDel.title = "Удалить из очереди";
+    btnDel.title = t("delete_queue_title");
     btnDel.disabled = item.optimistic || !item.can_delete;
     btnDel.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>`;
     btnDel.addEventListener("click", () => {
@@ -1378,19 +2478,19 @@ async function performQueueAction(action, index, text, newText = "") {
       editingQueueIndex = null;
       queuedMessages = Array.isArray(res.queued_messages) ? res.queued_messages : [];
       renderQueuedMessages(true);
-      if (action === "delete") showToast("🗑️ Сообщение удалено из очереди");
+      if (action === "delete") showToast(t("toast_queue_deleted"));
       else if (action === "send_now") {
         userIsAwaitingResponse = true;
-        showToast("⚡ Сообщение отправлено сейчас!");
-      } else if (action === "edit") showToast("✏️ Сообщение в очереди обновлено");
+        showToast(t("toast_queue_sent_now"));
+      } else if (action === "edit") showToast(t("toast_queue_updated"));
       setTimeout(() => fetchChat(false), 450);
     } else {
-      showToast("Ошибка: " + (res?.message || "не удалось выполнить действие"));
+      showToast(t("toast_action_error", { err: res?.message || t("action_failed") }));
       editingQueueIndex = null;
       await fetchChat(false);
     }
   } catch (e) {
-    showToast("Ошибка очереди: " + e.message);
+    showToast(t("toast_queue_error", { err: e.message }));
     editingQueueIndex = null;
   }
 }
@@ -1465,11 +2565,11 @@ async function fetchChat(autoScroll = true) {
       if (agentStatus === "executing") {
         statusPill.style.display = "flex";
         statusPill.className = "agent-live-pill executing";
-        statusLabel.textContent = currentAction ? currentAction : "Действие...";
+        statusLabel.textContent = currentAction ? currentAction : t("agent_action");
       } else if (agentStatus === "thinking") {
         statusPill.style.display = "flex";
         statusPill.className = "agent-live-pill thinking";
-        statusLabel.textContent = "Думает...";
+        statusLabel.textContent = t("agent_thinking");
       } else {
         statusPill.style.display = "none";
       }
@@ -1479,7 +2579,7 @@ async function fetchChat(autoScroll = true) {
     if (activityBanner && activityText) {
       if (agentStatus === "executing" || agentStatus === "thinking") {
         activityBanner.style.display = "flex";
-        activityText.textContent = currentAction ? currentAction : (agentStatus === "thinking" ? "Размышляет над ответом..." : "Агент выполняет задачу...");
+        activityText.textContent = currentAction ? currentAction : (agentStatus === "thinking" ? t("agent_thinking_detail") : t("agent_executing_detail"));
       } else {
         // Absolutely idle: immediately hide banner
         activityBanner.style.display = "none";
@@ -1521,7 +2621,7 @@ async function fetchChat(autoScroll = true) {
         if (safeRole === "user") {
           let imgTag = "";
           if (msg.has_image) {
-            imgTag = `<div style="font-size: 11px; color: #a1a1aa; margin-bottom: 4px; display: flex; align-items: center; gap: 4px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg> Скриншот прикреплен</div>`;
+            imgTag = `<div style="font-size: 11px; color: var(--text-secondary); margin-bottom: 4px; display: flex; align-items: center; gap: 4px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg> ${escapeHtml(t("screenshot_attached_badge"))}</div>`;
           }
           bubble.innerHTML = `
             <div class="msg-bubble-user">
@@ -1530,9 +2630,9 @@ async function fetchChat(autoScroll = true) {
             </div>
             <div class="msg-meta" style="display: flex; align-items: center; justify-content: space-between;">
               <span>${timeStr || ""}</span>
-              <button class="btn-copy-msg" data-raw-msg="${encodeURIComponent(msg.text)}" title="Скопировать сообщение" type="button">
+              <button class="btn-copy-msg" data-raw-msg="${encodeURIComponent(msg.text)}" title="${escapeHtml(t("copy_msg_title"))}" type="button">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                <span>Копировать</span>
+                <span>${escapeHtml(t("copy_btn"))}</span>
               </button>
             </div>
           `;
@@ -1544,9 +2644,9 @@ async function fetchChat(autoScroll = true) {
                 <span>Antigravity</span>
                 ${timeStr ? `<span>• ${timeStr}</span>` : ""}
               </div>
-              <button class="btn-copy-msg" data-raw-msg="${encodeURIComponent(msg.text)}" title="Скопировать сообщение" type="button">
+              <button class="btn-copy-msg" data-raw-msg="${encodeURIComponent(msg.text)}" title="${escapeHtml(t("copy_msg_title"))}" type="button">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                <span>Копировать</span>
+                <span>${escapeHtml(t("copy_btn"))}</span>
               </button>
             </div>
           `;
@@ -1573,7 +2673,7 @@ async function sendPrompt() {
   const attachedImg = currentAttachedImage;
 
   if (!text && !attachedImg) {
-    showToast("Введи текст сообщения или прикрепи скриншот");
+    showToast(t("toast_enter_msg_or_img"));
     return;
   }
 
@@ -1590,7 +2690,7 @@ async function sendPrompt() {
   if (isAgentBusy) {
     // Antigravity-style: fly message UP into the Queued Messages card above the composer
     optimisticQueuedItems.push({
-      text: text || "Скриншот",
+      text: text || t("screenshot_word"),
       has_media: !!attachedImg,
       ts: Date.now(),
       isNew: true
@@ -1626,7 +2726,7 @@ async function sendPrompt() {
   const activityText = document.getElementById("agentActivityText");
   if (activityBanner && activityText) {
     activityBanner.style.display = "flex";
-    activityText.textContent = isAgentBusy ? "Добавлено в очередь Antigravity..." : "Передано в Antigravity. Ожидание ответа...";
+    activityText.textContent = isAgentBusy ? t("queued_banner") : t("sent_banner");
   }
 
   try {
@@ -1646,9 +2746,9 @@ async function sendPrompt() {
         renderQueuedMessages(true);
       }
       if (isAgentBusy) {
-        showToast("⏳ Сообщение в очереди Antigravity!");
+        showToast(t("toast_queued_ok"));
       } else {
-        showToast("✨ Запрос отправлен в IDE!");
+        showToast(t("toast_sent_ok"));
       }
       if (isNew) {
         setTimeout(async () => {
@@ -1664,13 +2764,13 @@ async function sendPrompt() {
     } else {
       optimisticQueuedItems = [];
       renderQueuedMessages(true);
-      showToast("Ошибка: " + (res.message || "Не удалось отправить"));
+      showToast(t("toast_action_error", { err: res.message || t("send_failed") }));
       if (activityBanner) activityBanner.style.display = "none";
     }
   } catch (e) {
     optimisticQueuedItems = [];
     renderQueuedMessages(true);
-    showToast("Ошибка связи: " + (e.message || "Таймаут соединения"));
+    showToast(t("toast_conn_error", { err: e.message || t("conn_timeout") }));
     if (activityBanner) activityBanner.style.display = "none";
   } finally {
     isSendingPrompt = false;
@@ -1690,7 +2790,7 @@ function formatConvTime(mtime) {
     if (isToday) return timeStr;
     const yesterday = new Date(now);
     yesterday.setDate(now.getDate() - 1);
-    if (d.toDateString() === yesterday.toDateString()) return "Вчера";
+    if (d.toDateString() === yesterday.toDateString()) return t("yesterday_label");
     return `${d.getDate().toString().padStart(2, "0")}.${(d.getMonth() + 1).toString().padStart(2, "0")}`;
   } catch (e) {
     return "";
@@ -1701,7 +2801,7 @@ function updateActiveConvTitle(convId, directTitle) {
   const titleEl = document.getElementById("activeConvTitle");
   if (!titleEl) return;
   if (!convId || convId === "new") {
-    titleEl.textContent = "Новый диалог";
+    titleEl.textContent = t("new_conv_title");
     return;
   }
   let title = directTitle;
@@ -1713,7 +2813,7 @@ function updateActiveConvTitle(convId, directTitle) {
   }
 
   if (!title) {
-    title = `Диалог ${convId.substring(0, 8)}`;
+    title = t("conv_prefix", { id: convId.substring(0, 8) });
   }
 
   if (isPinned) {
@@ -1742,10 +2842,10 @@ async function togglePinConversation(e, convId) {
   try {
     const res = await apiCall("/api/antigravity/conversation/pin", "POST", { id: convId, pinned: willBePinned });
     if (res && res.status === "ok") {
-      showToast(willBePinned ? "📌 Диалог закреплён" : "Диалог откреплён");
+      showToast(willBePinned ? t("toast_pinned") : t("toast_unpinned"));
     }
   } catch (err) {
-    showToast("Не удалось изменить статус закрепления");
+    showToast(t("toast_pin_failed"));
   }
 }
 
@@ -1758,12 +2858,12 @@ function createDrawerItem(c) {
   item.dataset.id = c.id;
 
   const timeLabel = formatConvTime(c.mtime);
-  const safeTitle = escapeHtml(c.title || `Диалог ${c.id.substring(0, 8)}`);
+  const safeTitle = escapeHtml(c.title || t("conv_prefix", { id: c.id.substring(0, 8) }));
 
   const runningBadgeSvg = `
-    <span class="drawer-item-running-badge" title="Агент выполняет задачу">
+    <span class="drawer-item-running-badge" title="${escapeHtml(t("agent_running_title"))}">
       <span class="pulse-dot"></span>
-      <span>Работает</span>
+      <span>${escapeHtml(t("running_badge"))}</span>
     </span>
   `;
 
@@ -1786,7 +2886,7 @@ function createDrawerItem(c) {
     </div>
     <div class="drawer-item-actions">
       ${isRunning ? runningBadgeSvg : (timeLabel ? `<span class="drawer-item-time">${timeLabel}</span>` : "")}
-      <button class="btn-pin-toggle ${isPinned ? "pinned" : ""}" title="${isPinned ? "Открепить" : "Закрепить"}" type="button">
+      <button class="btn-pin-toggle ${isPinned ? "pinned" : ""}" title="${escapeHtml(isPinned ? t("unpin_label") : t("pin_label"))}" type="button">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="${isPinned ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2">
           <path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/>
         </svg>
@@ -1815,7 +2915,7 @@ function renderDrawerList(filter = "") {
     : allConversations;
 
   if (filtered.length === 0) {
-    listEl.innerHTML = `<div class="loading-state-text">${query ? "Ничего не найдено" : "Нет сохраненных диалогов"}</div>`;
+    listEl.innerHTML = `<div class="loading-state-text">${escapeHtml(query ? t("nothing_found") : t("no_saved_convs"))}</div>`;
     return;
   }
 
@@ -1832,7 +2932,7 @@ function renderDrawerList(filter = "") {
         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
           <path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/>
         </svg>
-        <span>Закреплённые</span>
+        <span>${escapeHtml(t("pinned_section"))}</span>
       </div>
       <span class="drawer-section-badge">${pinned.length}</span>
     `;
@@ -1849,7 +2949,7 @@ function renderDrawerList(filter = "") {
       recentHeader.className = "drawer-section-title";
       recentHeader.innerHTML = `
         <div class="drawer-section-title-left">
-          <span>${query ? "Остальные результаты" : "Недавние"}</span>
+          <span>${escapeHtml(query ? t("other_results") : t("recent_section"))}</span>
         </div>
       `;
       listEl.appendChild(recentHeader);
@@ -1919,7 +3019,7 @@ async function switchConversation(convId, optTitle) {
     scrollChatToBottom(true);
     renderDrawerList();
   } catch (e) {
-    showToast("Ошибка переключения диалога");
+    showToast(t("toast_switch_conv_err"));
   } finally {
     isSwitchingConv = false;
   }
@@ -1949,7 +3049,7 @@ async function startNewConversation() {
     await apiCall("/api/antigravity/conversation/new", "POST");
     await loadConversations();
   } catch (e) {
-    showToast("Ошибка создания чата");
+    showToast(t("toast_new_conv_err"));
   } finally {
     isSwitchingConv = false;
   }
@@ -2026,7 +3126,7 @@ async function pollStatus() {
     const ramFill = document.getElementById("ramFill");
     if (ramStat && ramFill && pcStatus.memory) {
       const mem = pcStatus.memory;
-      ramStat.textContent = `${mem.used_gb} / ${mem.total_gb} ГБ`;
+      ramStat.textContent = `${mem.used_gb} / ${mem.total_gb} ${t("unit_gb")}`;
       ramFill.style.width = `${mem.load_pct}%`;
     }
 
@@ -2039,10 +3139,10 @@ async function pollStatus() {
     const ghostDesc = document.getElementById("ghostStatusDesc");
     if (ghostDesc) {
       if (pcStatus.steamghost_running) {
-        ghostDesc.textContent = "● РАБОТАЕТ (Idle)";
+        ghostDesc.textContent = t("ghost_running_desc");
         ghostDesc.style.color = "var(--success)";
       } else {
-        ghostDesc.textContent = "Фоновый idle игр";
+        ghostDesc.textContent = t("ghost_idle_desc");
         ghostDesc.style.color = "var(--text-muted)";
       }
     }
@@ -2079,7 +3179,7 @@ async function pollStatus() {
     const controlsIdeLabel = document.getElementById("controlsIdeStatusLabel");
     if (agRes && agRes.connected) {
       if (ideClosedBanner) ideClosedBanner.style.display = "none";
-      if (controlsIdeLabel) controlsIdeLabel.textContent = "✅ Antigravity активен (Фокус / Поднять)";
+      if (controlsIdeLabel) controlsIdeLabel.textContent = t("ide_active_label");
       const convInterval = isGameModeActive ? 30000 : 15000;
       if (Date.now() - lastConvSyncTs > convInterval || allConversations.length === 0) {
         lastConvSyncTs = Date.now();
@@ -2087,7 +3187,7 @@ async function pollStatus() {
       }
     } else {
       if (ideClosedBanner) ideClosedBanner.style.display = "flex";
-      if (controlsIdeLabel) controlsIdeLabel.textContent = "🚀 Запустить Antigravity IDE (Сейчас закрыт)";
+      if (controlsIdeLabel) controlsIdeLabel.textContent = t("ide_closed_label");
     }
 
   } catch (err) {
@@ -2113,10 +3213,10 @@ function setConnectionState(online) {
 
   if (online) {
     badge.className = "connection-pill connected";
-    text.textContent = "ПК онлайн";
+    text.textContent = t("pc_online");
   } else {
     badge.className = "connection-pill disconnected";
-    text.textContent = "Офлайн";
+    text.textContent = t("offline_label");
   }
 }
 
@@ -2133,7 +3233,7 @@ function updateGameModeUI(gm) {
   if (pill) {
     pill.style.display = gm.active ? "inline-flex" : "none";
     if (pillName) {
-      pillName.textContent = gm.detected_game ? gm.detected_game.replace(/\.exe$/i, "") : "Игра";
+      pillName.textContent = gm.detected_game ? gm.detected_game.replace(/\.exe$/i, "") : t("game_label");
     }
   }
 
@@ -2143,13 +3243,13 @@ function updateGameModeUI(gm) {
 
   if (badge) {
     if (gm.active) {
-      badge.textContent = gm.detected_game ? `🟢 ${gm.detected_game}` : "🟢 ЗАЩИТА ВКЛ";
+      badge.textContent = gm.detected_game ? `● ${gm.detected_game}` : `● ${t("gm_shield_on")}`;
       badge.style.color = "#A855F7";
     } else if (gm.mode === "off") {
-      badge.textContent = "⛔ ВЫКЛ";
+      badge.textContent = t("gm_off");
       badge.style.color = "var(--text-muted)";
     } else {
-      badge.textContent = "⚪ Авто";
+      badge.textContent = t("gm_auto");
       badge.style.color = "var(--text-muted)";
     }
   }
@@ -2157,10 +3257,10 @@ function updateGameModeUI(gm) {
   if (desc) {
     if (gm.active) {
       desc.textContent = gm.detected_game
-        ? `Защита активна для ${gm.detected_game}: чат с ИИ, громкость, музыка и терминал работают бесшумно без Alt+Tab и просадок FPS.`
-        : "Принудительная защита активна: чат с ИИ, громкость и музыка работают без Alt+Tab, фокус окон и тачпад приглушены.";
+        ? t("gm_desc_game", { game: gm.detected_game })
+        : t("gm_desc_forced");
     } else {
-      desc.textContent = "Авто-защита: громкость, музыка, яркость, терминал и чат с ИИ работают бесшумно в фоне — без Alt+Tab, кражи фокуса, фризов FPS и случайных тапов по тачпаду.";
+      desc.textContent = t("gm_desc_default");
     }
   }
 }
@@ -2184,14 +3284,14 @@ function initGameModeControls() {
         if (res && res.status === "ok") {
           updateGameModeUI(res);
           const msgs = {
-            auto: "🤖 Игровой режим: АВТО (включится сам при запуске игры)",
-            on: "🎮 Игровой режим: ВКЛ (игра защищена от Alt+Tab и фризов)",
-            off: "⛔ Игровой режим: ВЫКЛ (все действия без ограничений)"
+            auto: t("gm_toast_auto"),
+            on: t("gm_toast_on"),
+            off: t("gm_toast_off")
           };
-          showToast(msgs[mode] || "Режим обновлён");
+          showToast(msgs[mode] || t("gm_mode_updated"));
         }
       } catch (e) {
-        showToast("Ошибка настройки Игрового режима");
+        showToast(t("gm_toast_err"));
       }
     });
   });
@@ -2204,14 +3304,14 @@ async function triggerAction(action, extra = {}) {
     const body = Object.assign({ action }, extra);
     const res = await apiCall("/api/pc/action", "POST", body);
     if (res.status === "ok") {
-      showToast(`Выполнено: ${action}`);
+      showToast(t("toast_done_action", { action }));
     } else if (res.blocked_by_game_mode) {
-      showToast(res.message || "🎮 Заблокировано Игровым режимом");
+      showToast(res.message || t("gm_blocked_default"));
     } else {
-      showToast(`Ошибка: ${res.message || action}`);
+      showToast(t("toast_action_error", { err: res.message || action }));
     }
   } catch (e) {
-    showToast(`Ошибка связи с ПК`);
+    showToast(t("toast_pc_conn_err"));
   }
 }
 
@@ -2225,7 +3325,7 @@ async function fetchActiveWindows() {
     if (!res || !res.windows) return;
 
     if (res.windows.length === 0) {
-      container.innerHTML = '<div style="text-align: center; color: var(--text-muted); font-size: 12px; padding: 12px 0;">Нет активных видимых окон</div>';
+      container.innerHTML = `<div style="text-align: center; color: var(--text-muted); font-size: 12px; padding: 12px 0;">${escapeHtml(t("no_active_windows"))}</div>`;
       return;
     }
 
@@ -2243,19 +3343,19 @@ async function fetchActiveWindows() {
           </div>
         </div>
         <div class="window-actions">
-          <button class="btn-win-action btn-window-focus" title="Вывести на экран">Фокус</button>
-          <button class="btn-win-action btn-window-kill" title="Закрыть окно">Закрыть</button>
+          <button class="btn-win-action btn-window-focus" title="${escapeHtml(t("focus_title"))}">${escapeHtml(t("focus_btn"))}</button>
+          <button class="btn-win-action btn-window-kill" title="${escapeHtml(t("close_win_title"))}">${escapeHtml(t("hotkey_close"))}</button>
         </div>
       `;
 
       item.querySelector(".btn-window-focus").addEventListener("click", () => {
         triggerAction("focus_window", { hwnd: w.hwnd });
-        showToast(`🎯 Фокус: ${w.title.slice(0, 20)}`);
+        showToast(t("toast_focused_win", { title: w.title.slice(0, 20) }));
       });
 
       item.querySelector(".btn-window-kill").addEventListener("click", () => {
         triggerAction("close_window", { hwnd: w.hwnd, force: true });
-        showToast(`Закрыто: ${w.process_name || w.title.slice(0, 15)}`);
+        showToast(t("toast_closed_win", { title: w.process_name || w.title.slice(0, 15) }));
         setTimeout(fetchActiveWindows, 600);
       });
 
@@ -2263,7 +3363,7 @@ async function fetchActiveWindows() {
     });
   } catch (e) {
     if (container) {
-      container.innerHTML = '<div style="text-align: center; color: var(--text-muted); font-size: 12px; padding: 12px 0;">Ошибка получения списка окон</div>';
+      container.innerHTML = `<div style="text-align: center; color: var(--text-muted); font-size: 12px; padding: 12px 0;">${escapeHtml(t("windows_load_err"))}</div>`;
     }
   }
 }
@@ -2275,11 +3375,11 @@ async function refreshClipboard() {
     const res = await apiCall("/api/clipboard");
     const box = document.getElementById("pcClipboardView");
     if (box) {
-      box.textContent = res.text || "(Буфер обмена ПК пуст)";
+      box.textContent = res.text || t("pc_clip_empty");
     }
-    showToast("Буфер ПК прочитан");
+    showToast(t("toast_clip_read"));
   } catch (e) {
-    showToast("Не удалось прочитать буфер ПК");
+    showToast(t("toast_clip_read_err"));
   }
 }
 
@@ -2293,12 +3393,12 @@ async function sendClipboardText() {
   try {
     const res = await apiCall("/api/clipboard", "POST", { text });
     if (res.status === "ok") {
-      showToast("Скопировано в буфер ПК!");
+      showToast(t("toast_clip_sent"));
       input.value = "";
       refreshClipboard();
     }
   } catch (e) {
-    showToast("Ошибка отправки в буфер ПК");
+    showToast(t("toast_clip_send_err"));
   }
 }
 
@@ -2389,7 +3489,7 @@ function setupEvents() {
     previewBox.addEventListener("click", (e) => {
       if (e.target.closest("#btnRemoveAttachment")) return;
       if (currentAttachedImage) {
-        openImageModal(currentAttachedImage, currentAttachedFileName || "Снимок экрана ПК");
+        openImageModal(currentAttachedImage, currentAttachedFileName || t("pc_screen_modal_title"));
       }
     });
   }
@@ -2415,7 +3515,7 @@ function setupEvents() {
   if (btnRefreshScreen) {
     btnRefreshScreen.addEventListener("click", () => {
       haptic(25);
-      showToast("📸 Обновление снимка экрана...");
+      showToast(t("toast_refreshing_snapshot"));
       loadMonitorScreenshot();
     });
   }
@@ -2424,7 +3524,7 @@ function setupEvents() {
   if (screenBox) {
     screenBox.addEventListener("click", () => {
       if (currentMonitorScreenshot) {
-        openImageModal(currentMonitorScreenshot, "Экран ПК (Live View)");
+        openImageModal(currentMonitorScreenshot, t("pc_live_view_title"));
       } else {
         loadMonitorScreenshot();
       }
@@ -2437,7 +3537,7 @@ function setupEvents() {
     chatFeed.addEventListener("click", (e) => {
       const thumb = e.target.closest(".msg-attachment-thumb");
       if (thumb && thumb.src) {
-        openImageModal(thumb.src, "Снимок экрана в чате");
+        openImageModal(thumb.src, t("chat_screenshot_title"));
       }
     });
   }
@@ -2448,7 +3548,7 @@ function setupEvents() {
     btnRefTelemetry.addEventListener("click", () => {
       haptic(20);
       pollTelemetry();
-      showToast("Телеметрия обновлена");
+      showToast(t("toast_telemetry_updated"));
     });
   }
 
@@ -2536,9 +3636,9 @@ function setupEvents() {
       macs.forEach(m => {
         try { window.AndroidBridge.sendWakeOnLan(m); } catch (e) {}
       });
-      showToast("📡 Magic Packet (WoL) отправлен на Wi-Fi и LAN! Ждем ПК...");
+      showToast(t("toast_wol_sent"));
     } else {
-      showToast("ℹ️ WoL доступен из Android APK в одной Wi-Fi сети");
+      showToast(t("toast_wol_apk_only"));
     }
     for (let i = 1; i <= 10; i++) {
       setTimeout(pollStatus, i * 1500);
@@ -2549,21 +3649,21 @@ function setupEvents() {
   async function triggerLaunchAntigravity(restart = false, triggerBtn = null) {
     haptic(30);
     if (triggerBtn) triggerBtn.disabled = true;
-    showToast(restart ? "🔄 Перезапускаем Antigravity IDE..." : "🚀 Запускаем Antigravity IDE на ПК...");
+    showToast(restart ? t("toast_ide_restarting") : t("toast_ide_launching"));
     try {
       const res = await apiCall("/api/antigravity/launch", "POST", {
         restart,
         conversation_id: currentConvId || ""
       });
       if (res && res.status === "ok") {
-        showToast(res.message || "✅ Antigravity готов к работе!");
+        showToast(res.message || t("toast_ide_ready"));
         await pollStatus();
         if (currentConvId) await fetchChat(true);
       } else {
-        showToast(`⚠️ ${res?.message || "Ожидание запуска IDE..."}`);
+        showToast(res?.message || t("toast_ide_waiting"));
       }
     } catch (e) {
-      showToast("Ошибка запуска IDE: " + e.message);
+      showToast(t("toast_ide_launch_err", { err: e.message }));
     } finally {
       if (triggerBtn) setTimeout(() => { triggerBtn.disabled = false; }, 2500);
     }
@@ -2586,17 +3686,17 @@ function setupEvents() {
   if (btnConnectCloud) {
     btnConnectCloud.addEventListener("click", async () => {
       haptic(30);
-      showToast("🔍 Ищу активный адрес ПК...");
+      showToast(t("toast_searching_pc"));
       const url = await discoverCloudUrl(true, true);
       if (url) {
         config.host = url;
         localStorage.setItem("pc_remote_host", url);
-        showToast("🌐 Подключаюсь через Cloudflare...");
+        showToast(t("toast_connecting_cf"));
         pollStatus();
         loadConversations();
         fetchChat(true);
       } else {
-        showToast("Вставь Cloudflare URL из Telegram в Настройках");
+        showToast(t("toast_paste_cf_settings"));
         openSettingsModal(false);
       }
     });
@@ -2631,31 +3731,31 @@ function setupEvents() {
 
   const btnSleepPc = document.getElementById("btnSleepPc");
   if (btnSleepPc) btnSleepPc.addEventListener("click", () => {
-    if (confirm("⚠️ ВНИМАНИЕ: Если ты уезжаешь в поездку без ноутбука, при переводе в спящий режим связь с ПК пропадет, и разбудить его удаленно через интернет без домашнего роутера будет невозможно!\n\nТочно перевести ПК в сон?")) {
+    if (confirm(t("confirm_sleep"))) {
       triggerAction("sleep");
     }
   });
 
   const btnShutdownPc = document.getElementById("btnShutdownPc");
   if (btnShutdownPc) btnShutdownPc.addEventListener("click", () => {
-    if (confirm("⚠️ Точно ПОЛНОСТЬЮ ВЫКЛЮЧИТЬ компьютер?\n\nПока вы рядом в одной Wi-Fi сети, его можно разбудить кнопкой WoL (если включено в BIOS). Из другой страны по интернету выключенный ПК без питания не включится.")) {
+    if (confirm(t("confirm_shutdown"))) {
       triggerAction("shutdown");
-      showToast("⏻ Выключение ПК через 5 сек... Нажми 'Отмена', если передумал!");
+      showToast(t("toast_shutdown_5s"));
     }
   });
 
   const btnRestartPc = document.getElementById("btnRestartPc");
   if (btnRestartPc) btnRestartPc.addEventListener("click", () => {
-    if (confirm("🔄 Перезагрузить ПК? Сервер и Antigravity перезапустятся автоматически и восстановят связь через 15-25 секунд.")) {
+    if (confirm(t("confirm_restart"))) {
       triggerAction("restart");
-      showToast("⏳ Перезагрузка ПК... Сервер и Antigravity поднимутся сами.");
+      showToast(t("toast_restarting_pc"));
     }
   });
 
   const btnCancelRestart = document.getElementById("btnCancelRestart");
   if (btnCancelRestart) btnCancelRestart.addEventListener("click", () => {
     triggerAction("cancel_shutdown");
-    showToast("🛑 Выключение / перезагрузка отменены!");
+    showToast(t("toast_shutdown_cancelled"));
   });
 
   // Browser Search
@@ -2665,11 +3765,11 @@ function setupEvents() {
     if (!webSearchInput) return;
     const q = webSearchInput.value.trim();
     if (!q) {
-      showToast("Введите URL или поисковый запрос");
+      showToast(t("toast_enter_url"));
       return;
     }
     triggerAction("open_url", { text: q });
-    showToast(`🌐 Открываю на ПК: ${q}`);
+    showToast(t("toast_opening_url", { q }));
   };
 
   if (btnOpenWebSearch) btnOpenWebSearch.addEventListener("click", handleOpenWeb);
@@ -2715,7 +3815,7 @@ function setupEvents() {
     btnRefWin.addEventListener("click", () => {
       haptic(20);
       fetchActiveWindows();
-      showToast("Список окон обновлён");
+      showToast(t("toast_windows_updated"));
     });
   }
 
@@ -2756,7 +3856,7 @@ function setupEvents() {
       const disp = document.getElementById("cloudUrlDisplay");
       if (disp && hostInput && disp.value) {
         hostInput.value = disp.value;
-        showToast("Cloudflare URL вставлен в поле!");
+        showToast(t("toast_cf_pasted"));
       }
     });
   }
@@ -2771,7 +3871,7 @@ function setupEvents() {
       } else {
         window.location.href = apkUrl;
       }
-      showToast("📥 Загрузка PCRemote.apk началась!");
+      showToast(t("toast_apk_downloading"));
     });
   }
 
@@ -2796,7 +3896,7 @@ function setupEvents() {
         localStorage.setItem("pc_remote_port", newPort);
       }
       modal.classList.remove("active");
-      showToast("Настройки сохранены. Проверка связи...");
+      showToast(t("toast_settings_saved"));
       pollStatus();
       loadConversations();
       fetchChat(true);
@@ -2832,33 +3932,33 @@ function initRemoteTerminal() {
     btnRun.disabled = true;
     if (statusBadge) {
       statusBadge.style.display = "inline-block";
-      statusBadge.textContent = "Выполняется...";
+      statusBadge.textContent = t("running_status");
       statusBadge.style.color = "var(--text-muted)";
     }
     if (outWrapper) outWrapper.style.display = "block";
-    if (outPre) outPre.textContent = "Запуск команды...";
+    if (outPre) outPre.textContent = t("cmd_starting");
 
     try {
       const res = await apiCall("/api/pc/cmd", "POST", { command: cmd });
       if (res && res.status === "ok") {
         if (statusBadge) {
-          statusBadge.textContent = `Код: ${res.exit_code}`;
+          statusBadge.textContent = t("cmd_exit_code", { code: res.exit_code });
           statusBadge.style.color = res.exit_code === 0 ? "var(--success)" : "var(--danger)";
         }
         if (outPre) outPre.textContent = res.output;
       } else {
         if (statusBadge) {
-          statusBadge.textContent = "Ошибка";
+          statusBadge.textContent = t("error_label");
           statusBadge.style.color = "var(--danger)";
         }
-        if (outPre) outPre.textContent = res?.message || "Неизвестная ошибка";
+        if (outPre) outPre.textContent = res?.message || t("unknown_error");
       }
     } catch (e) {
       if (statusBadge) {
-        statusBadge.textContent = "Сбой сети";
+        statusBadge.textContent = t("net_failure");
         statusBadge.style.color = "var(--danger)";
       }
-      if (outPre) outPre.textContent = "Ошибка связи: " + e.message;
+      if (outPre) outPre.textContent = t("toast_conn_error", { err: e.message });
     } finally {
       btnRun.disabled = false;
     }
@@ -2876,7 +3976,7 @@ function initRemoteTerminal() {
     btnCopy.addEventListener("click", () => {
       if (!outPre.textContent) return;
       navigator.clipboard.writeText(outPre.textContent).then(() => {
-        showToast("✓ Вывод скопирован в буфер");
+        showToast(t("toast_output_copied"));
       }).catch(() => {});
     });
   }
@@ -2994,7 +4094,7 @@ function initTrackpad() {
         apiCall("/api/pc/mouse", "POST", body).then(r => {
           if (r && r.blocked_by_game_mode && Date.now() - lastGameBlockToastTs > 2500) {
             lastGameBlockToastTs = Date.now();
-            showToast(r.message || "🎮 Игровой режим: мышь приглушена");
+            showToast(r.message || t("gm_mouse_blocked"));
           }
         }).catch(() => {});
       };
@@ -3018,7 +4118,7 @@ function initTrackpad() {
   const sendTrackClick = (btnType) => {
     apiCall("/api/pc/mouse", "POST", { action: "click", button: btnType, force: isForceInputClick() }).then(r => {
       if (r && r.blocked_by_game_mode) {
-        showToast(r.message || "🎮 Игровой режим: клик заблокирован");
+        showToast(r.message || t("gm_click_blocked"));
       }
     }).catch(() => {});
   };
@@ -3069,13 +4169,13 @@ function initTrackpad() {
     haptic(25);
     apiCall("/api/pc/type", "POST", { text, force: isForceInputClick() }).then(r => {
       if (r && r.blocked_by_game_mode) {
-        showToast(r.message || "🎮 Игровой режим: ввод текста заблокирован");
+        showToast(r.message || t("gm_type_blocked"));
       } else {
-        showToast("✓ Текст напечатан в окно ПК");
+        showToast(t("toast_typed_ok"));
         if (directInput) directInput.value = "";
       }
     }).catch(e => {
-      showToast("Ошибка ввода: " + e.message);
+      showToast(t("toast_type_err", { err: e.message }));
     });
   };
 
@@ -3113,7 +4213,7 @@ async function fetchProcesses() {
   try {
     const res = await apiCall("/api/pc/processes?limit=12");
     if (!res || !res.processes) {
-      list.innerHTML = `<div class="loading-state-text">Ошибка получения процессов</div>`;
+      list.innerHTML = `<div class="loading-state-text">${escapeHtml(t("proc_load_err"))}</div>`;
       return;
     }
     list.innerHTML = "";
@@ -3123,27 +4223,27 @@ async function fetchProcesses() {
       item.innerHTML = `
         <div class="process-info">
           <span class="process-name">${escapeHtml(p.name)}</span>
-          <span class="process-meta">PID: ${p.pid} • RAM: ${p.mem_mb} МБ • CPU: ${p.cpu}%</span>
+          <span class="process-meta">${escapeHtml(t("proc_meta_fmt", { pid: p.pid, mem: p.mem_mb, cpu: p.cpu }))}</span>
         </div>
-        <button class="btn-kill-proc" data-pid="${p.pid}" type="button">Завершить</button>
+        <button class="btn-kill-proc" data-pid="${p.pid}" type="button">${escapeHtml(t("kill_proc_btn"))}</button>
       `;
       const killBtn = item.querySelector(".btn-kill-proc");
       killBtn.addEventListener("click", async () => {
         haptic(30);
-        if (confirm(`Завершить процесс ${p.name} (PID: ${p.pid})?`)) {
+        if (confirm(t("confirm_kill_proc", { name: p.name, pid: p.pid }))) {
           const kRes = await apiCall("/api/pc/process/kill", "POST", { pid: p.pid });
           if (kRes && kRes.status === "ok") {
-            showToast(`✓ Процесс ${p.name} завершен`);
+            showToast(t("toast_proc_killed", { name: p.name }));
             item.remove();
           } else {
-            showToast("Ошибка: " + (kRes?.message || "Не удалось завершить"));
+            showToast(t("toast_action_error", { err: kRes?.message || t("kill_failed") }));
           }
         }
       });
       list.appendChild(item);
     });
   } catch (e) {
-    list.innerHTML = `<div class="loading-state-text">Сбой загрузки процессов</div>`;
+    list.innerHTML = `<div class="loading-state-text">${escapeHtml(t("proc_fetch_fail"))}</div>`;
   }
 }
 
@@ -3166,17 +4266,17 @@ async function loadFsDirectory(path = "") {
   const btnHome = document.getElementById("btnFsHome");
   if (!list) return;
 
-  list.innerHTML = `<div class="loading-state-text">Загрузка файлов...</div>`;
+  list.innerHTML = `<div class="loading-state-text">${escapeHtml(t("loading_files"))}</div>`;
   try {
     const pParam = path ? `?path=${encodeURIComponent(path)}` : "";
     const res = await apiCall(`/api/fs/list${pParam}`);
     if (!res || res.status !== "ok") {
-      list.innerHTML = `<div class="loading-state-text">${escapeHtml(res?.message || "Ошибка чтения папки")}</div>`;
+      list.innerHTML = `<div class="loading-state-text">${escapeHtml(res?.message || t("folder_read_err"))}</div>`;
       return;
     }
 
     currentFsPath = res.current || "";
-    if (label) label.textContent = res.is_root ? "Корневые папки" : (currentFsPath.split(/[\\\\/]/).pop() || currentFsPath);
+    if (label) label.textContent = res.is_root ? t("fs_root_folders") : (currentFsPath.split(/[\\\\/]/).pop() || currentFsPath);
     if (btnUp) {
       btnUp.style.display = res.is_root ? "none" : "inline-block";
       btnUp.onclick = () => loadFsDirectory(res.parent);
@@ -3186,7 +4286,7 @@ async function loadFsDirectory(path = "") {
     }
 
     if (res.items.length === 0) {
-      list.innerHTML = `<div class="loading-state-text">Папка пуста</div>`;
+      list.innerHTML = `<div class="loading-state-text">${escapeHtml(t("folder_empty"))}</div>`;
       return;
     }
 
@@ -3197,7 +4297,7 @@ async function loadFsDirectory(path = "") {
       const iconSvg = it.is_dir
         ? `<svg class="fs-item-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>`
         : `<svg class="fs-item-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg>`;
-      const sizeLabel = it.is_dir ? "Папка" : formatBytes(it.size);
+      const sizeLabel = it.is_dir ? t("folder_word") : formatBytes(it.size);
 
       itemEl.innerHTML = `
         <div class="fs-item-left">
@@ -3224,16 +4324,16 @@ async function loadFsDirectory(path = "") {
       list.appendChild(itemEl);
     });
   } catch (e) {
-    list.innerHTML = `<div class="loading-state-text">Сбой чтения: ${e.message}</div>`;
+    list.innerHTML = `<div class="loading-state-text">${escapeHtml(t("read_fail_fmt", { err: e.message }))}</div>`;
   }
 }
 
 function formatBytes(bytes) {
-  if (!bytes || bytes === 0) return "0 Б";
+  const sizes = t("bytes_units");
+  if (!bytes || bytes === 0) return `0 ${sizes[0]}`;
   const k = 1024;
-  const sizes = ["Б", "КБ", "МБ", "ГБ"];
   const i = Math.floor(Math.log(bytes) / Math.log(k));
-  return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + " " + sizes[i];
+  return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + " " + (sizes[i] || sizes[0]);
 }
 
 function initFileExplorer() {
@@ -3253,33 +4353,23 @@ function initBrightnessControls() {
       try {
         const res = await apiCall("/api/pc/brightness", "POST", { level });
         if (res && res.status === "ok") {
-          showToast(`✓ Яркость экрана: ${level}%`);
+          showToast(t("toast_brightness", { level }));
           if (label) label.textContent = `${level}%`;
         }
       } catch (e) {
-        showToast("Ошибка изменения яркости: " + e.message);
+        showToast(t("toast_brightness_err", { err: e.message }));
       }
     });
   });
 }
 
 // --- 7. USER CUSTOM MACROS ---
-const DEFAULT_MACROS = [
-  { name: "⚡ Продолжай", prompt: "Продолжай выполнение задачи автономно" },
-  { name: "🧪 Тесты", prompt: "Запусти автоматические тесты и проверь результат" },
-  { name: "💾 Git commit", prompt: "Сделай git commit и запушь в origin main" },
-  { name: "🛠️ Исправь", prompt: "Исправь найденную ошибку и протестируй" },
-  { name: "🔍 Логи и ошибки", prompt: "Проверь последние ошибки и логи сервера" },
-  { name: "📦 Релиз APK", prompt: "Собери релизный APK и подготовь отчет" },
-  { name: "🖥️ Сверни окна", prompt: "Сверни все окна на рабочем столе" }
-];
-
 function getSavedMacros() {
   try {
     const raw = localStorage.getItem("pc_remote_custom_macros");
     if (raw) return JSON.parse(raw);
   } catch (e) {}
-  return [...DEFAULT_MACROS];
+  return [...(I18N[currentLang]?.default_macros || I18N.en.default_macros)];
 }
 
 function saveMacros(macros) {
@@ -3300,7 +4390,7 @@ function renderCustomMacros() {
     chip.type = "button";
     chip.innerHTML = `
       <span>${escapeHtml(m.name)}</span>
-      <span class="macro-chip-del" data-idx="${idx}" title="Удалить макрос">✕</span>
+      <span class="macro-chip-del" data-idx="${idx}" title="${escapeHtml(t("delete_macro_title"))}">✕</span>
     `;
 
     chip.addEventListener("click", (e) => {
@@ -3309,7 +4399,7 @@ function renderCustomMacros() {
         macros.splice(idx, 1);
         saveMacros(macros);
         renderCustomMacros();
-        showToast("Макрос удален");
+        showToast(t("toast_macro_deleted"));
         return;
       }
       haptic(25);
@@ -3326,15 +4416,15 @@ function initCustomMacros() {
   if (btnAdd) {
     btnAdd.addEventListener("click", () => {
       haptic(20);
-      const name = prompt("Название кнопки макроса (например, '🚀 Запуск'):");
+      const name = prompt(t("prompt_macro_name"));
       if (!name || !name.trim()) return;
-      const promptText = prompt(`Текст промпта для '${name.trim()}':`);
+      const promptText = prompt(t("prompt_macro_text", { name: name.trim() }));
       if (!promptText || !promptText.trim()) return;
       const macros = getSavedMacros();
       macros.push({ name: name.trim(), prompt: promptText.trim() });
       saveMacros(macros);
       renderCustomMacros();
-      showToast(`✓ Макрос '${name.trim()}' добавлен!`);
+      showToast(t("toast_macro_added", { name: name.trim() }));
     });
   }
 }
@@ -3362,7 +4452,7 @@ function updateKeepAwakeUI(active) {
     }
   }
   if (label) {
-    label.textContent = isKeepAwakeActive ? "☕ Антисон (Caffeine): ВКЛ" : "☕ Антисон (Caffeine): ВЫКЛ";
+    label.textContent = isKeepAwakeActive ? t("keep_awake_on") : t("keep_awake_off");
   }
 }
 
@@ -3376,10 +4466,10 @@ function initCaffeineControls() {
       const res = await apiCall("/api/pc/keepawake", "POST", { enable: targetState });
       if (res && res.status === "ok") {
         updateKeepAwakeUI(res.keep_awake);
-        showToast(res.keep_awake ? "☕ Антисон включен: ПК не уснет!" : "☕ Антисон отключен: стандартный сон Windows");
+        showToast(res.keep_awake ? t("toast_awake_on") : t("toast_awake_off"));
       }
     } catch (e) {
-      showToast("Ошибка переключения режима сна");
+      showToast(t("toast_awake_err"));
     }
   });
 }
@@ -3392,7 +4482,7 @@ function updateAutoGuardUI(enabled) {
   const label = document.getElementById("autoGuardLabel");
   if (btn) btn.classList.toggle("active", isNetworkAutoGuardActive);
   if (label) {
-    label.textContent = isNetworkAutoGuardActive ? "🛡️ Авто-реконнект: ВКЛ" : "🛡️ Авто-реконнект: ВЫКЛ";
+    label.textContent = isNetworkAutoGuardActive ? t("autoguard_on") : t("autoguard_off");
   }
 }
 
@@ -3410,12 +4500,12 @@ function updateNetworkQuickUI(netInfo, currentCloudUrl = null) {
     badge.classList.remove("offline", "reconnecting");
     if (reconnecting) {
       badge.classList.add("reconnecting");
-      badge.textContent = "🔄 Переподключение сети...";
+      badge.textContent = t("net_reconnecting");
     } else if (online) {
-      badge.textContent = `🟢 Интернет ОК · ${profile}`;
+      badge.textContent = t("net_online_fmt", { profile });
     } else {
       badge.classList.add("offline");
-      badge.textContent = `🔴 Нет интернета · ${profile}`;
+      badge.textContent = t("net_offline_fmt", { profile });
     }
   }
 
@@ -3427,16 +4517,16 @@ function updateNetworkQuickUI(netInfo, currentCloudUrl = null) {
   if (tunnelBadge) {
     if (netInfo.tunnel && typeof netInfo.tunnel === "object") {
       const restarts = netInfo.tunnel.restarts || 0;
-      const runTxt = netInfo.tunnel.running ? "🟢 Туннель активен" : "🔴 Туннель остановлен";
-      tunnelBadge.textContent = restarts > 0 ? `${runTxt} (рестартов: ${restarts})` : runTxt;
+      const runTxt = netInfo.tunnel.running ? t("tunnel_running") : t("tunnel_stopped");
+      tunnelBadge.textContent = restarts > 0 ? t("tunnel_restarts_fmt", { txt: runTxt, count: restarts }) : runTxt;
     } else if (currentCloudUrl) {
-      tunnelBadge.textContent = "🟢 Туннель активен";
+      tunnelBadge.textContent = t("tunnel_running");
     }
   }
 
   const ev = netInfo.network_last_event || netInfo.last_event;
   if (eventLine && ev) {
-    const vpnHint = netInfo.vpn_active ? " · 🛡️ VPN активен" : "";
+    const vpnHint = netInfo.vpn_active ? t("vpn_active_hint") : "";
     eventLine.textContent = `${ev}${vpnHint}`;
   }
 }
@@ -3454,13 +4544,13 @@ async function refreshNetworkStatus() {
       if (res.profiles.length === 0) {
         const opt = document.createElement("option");
         opt.value = "";
-        opt.textContent = "Wi-Fi профили не найдены";
+        opt.textContent = t("wifi_none");
         sel.appendChild(opt);
       } else {
         res.profiles.forEach(p => {
           const opt = document.createElement("option");
           opt.value = p;
-          opt.textContent = (res.wifi_profile && p === res.wifi_profile) ? `✓ ${p} (текущая)` : p;
+          opt.textContent = (res.wifi_profile && p === res.wifi_profile) ? t("wifi_current_fmt", { name: p }) : p;
           sel.appendChild(opt);
         });
         if (res.wifi_profile && res.profiles.includes(res.wifi_profile)) {
@@ -3479,7 +4569,7 @@ function initNetworkGuardControls() {
     btnRefresh.addEventListener("click", () => {
       haptic(20);
       refreshNetworkStatus();
-      showToast("Статус сети обновлён");
+      showToast(t("toast_net_updated"));
     });
   }
 
@@ -3490,11 +4580,11 @@ function initNetworkGuardControls() {
       btnReconnect.disabled = true;
       try {
         const res = await apiCall("/api/pc/network/reconnect", "POST", {});
-        showToast(res?.message || "Переподключаю интернет и туннель...");
+        showToast(res?.message || t("toast_net_reconnecting"));
         setTimeout(refreshNetworkStatus, 5000);
         setTimeout(() => { pollStatus(); refreshNetworkStatus(); }, 11000);
       } catch (e) {
-        showToast("Запрос на реконнект отправлен (или связь в процессе сброса)");
+        showToast(t("toast_net_reconnect_sent"));
         setTimeout(() => { pollStatus(); refreshNetworkStatus(); }, 9000);
       } finally {
         setTimeout(() => { btnReconnect.disabled = false; }, 3500);
@@ -3508,17 +4598,17 @@ function initNetworkGuardControls() {
     btnSwitchWifi.addEventListener("click", async () => {
       const targetProfile = (wifiSelect.value || "").trim();
       if (!targetProfile) {
-        showToast("Выбери Wi-Fi сеть из списка");
+        showToast(t("toast_select_wifi"));
         return;
       }
       haptic(30);
       btnSwitchWifi.disabled = true;
       try {
         const res = await apiCall("/api/pc/network/switch", "POST", { profile: targetProfile });
-        showToast(res?.message || `Переключаю Wi-Fi на ${targetProfile}...`);
+        showToast(res?.message || t("toast_switching_wifi", { profile: targetProfile }));
         setTimeout(() => { pollStatus(); refreshNetworkStatus(); }, 9000);
       } catch (e) {
-        showToast("Ошибка смены Wi-Fi: " + (e.message || "сбой"));
+        showToast(t("toast_wifi_err", { err: e.message || t("err_word") }));
       } finally {
         setTimeout(() => { btnSwitchWifi.disabled = false; }, 3500);
       }
@@ -3532,10 +4622,10 @@ function initNetworkGuardControls() {
       btnRestartTunnel.disabled = true;
       try {
         const res = await apiCall("/api/pc/network/restart_tunnel", "POST", {});
-        showToast(res?.message || "Cloudflare перезапускается, новая ссылка придёт в TG");
+        showToast(res?.message || t("toast_tunnel_restarting"));
         setTimeout(() => { pollStatus(); refreshNetworkStatus(); }, 7000);
       } catch (e) {
-        showToast("Ошибка перезапуска туннеля");
+        showToast(t("toast_tunnel_err"));
       } finally {
         setTimeout(() => { btnRestartTunnel.disabled = false; }, 3500);
       }
@@ -3551,11 +4641,11 @@ function initNetworkGuardControls() {
         const res = await apiCall("/api/pc/network/autoguard", "POST", { enable: nextState });
         if (res && res.status === "ok") {
           updateAutoGuardUI(res.auto_guard);
-          showToast(res.auto_guard ? "🛡️ Авто-реконнект включен (24/7)" : "🛡️ Авто-реконнект поставлен на паузу");
+          showToast(res.auto_guard ? t("toast_guard_on") : t("toast_guard_off"));
           refreshNetworkStatus();
         }
       } catch (e) {
-        showToast("Ошибка переключения Network Guard");
+        showToast(t("toast_guard_err"));
       }
     });
   }
@@ -3568,14 +4658,14 @@ async function fetchAccounts() {
   try {
     const res = await apiCall("/api/antigravity/accounts", "GET");
     if (!res || res.status !== "ok") {
-      container.innerHTML = `<div style="font-size: 13px; color: #EF4444; padding: 8px;">Не удалось загрузить аккаунты: ${res?.message || "ошибка"}</div>`;
+      container.innerHTML = `<div style="font-size: 13px; color: #EF4444; padding: 8px;">${escapeHtml(t("accounts_load_err", { err: res?.message || t("err_word") }))}</div>`;
       return;
     }
     const accounts = res.accounts || [];
     const activeEmail = res.active_account || res.active_email || "";
 
     if (accounts.length === 0) {
-      container.innerHTML = `<div style="font-size: 13px; color: var(--text-muted); text-align: center; padding: 10px;">Нет сохраненных аккаунтов. Нажмите «+ Войти в Google».</div>`;
+      container.innerHTML = `<div style="font-size: 13px; color: var(--text-muted); text-align: center; padding: 10px;">${escapeHtml(t("accounts_empty"))}</div>`;
       return;
     }
 
@@ -3590,19 +4680,19 @@ async function fetchAccounts() {
           <div class="account-info">
             <span class="account-email" title="${safeEmail}">${safeEmail}</span>
             <div class="account-meta">
-              ${isActive ? '<span class="account-badge-active">● Активен (Квоты IDE)</span>' : '<span>Сохранен</span>'}
+              ${isActive ? `<span class="account-badge-active">${escapeHtml(t("account_active_badge"))}</span>` : `<span>${escapeHtml(t("account_saved_badge"))}</span>`}
               ${updated ? `<span>· ${escapeHtml(updated)}</span>` : ''}
             </div>
           </div>
           <div class="account-actions">
             ${!isActive ? `
               <button class="btn-switch-account" data-email="${safeEmail}">
-                Переключить
+                ${escapeHtml(t("switch_btn"))}
               </button>
-              <button class="btn-delete-account" data-delete-email="${safeEmail}" title="Удалить из списка">
+              <button class="btn-delete-account" data-delete-email="${safeEmail}" title="${escapeHtml(t("remove_from_list_title"))}">
                 ✕
               </button>
-            ` : '<span style="font-size: 12px; font-weight: 600; color: #10B981; padding: 4px 8px;">Текущий</span>'}
+            ` : `<span style="font-size: 12px; font-weight: 600; color: #10B981; padding: 4px 8px;">${escapeHtml(t("current_label"))}</span>`}
           </div>
         </div>
       `;
@@ -3616,7 +4706,7 @@ async function fetchAccounts() {
         const chkAuto = document.getElementById("chkAutoContinueOnSwitch");
         const autoContinue = chkAuto ? chkAuto.checked : true;
         haptic(25);
-        btn.textContent = "Переключение...";
+        btn.textContent = t("switching_label");
         btn.disabled = true;
         try {
           const switchRes = await apiCall("/api/antigravity/account/switch", "POST", {
@@ -3626,9 +4716,9 @@ async function fetchAccounts() {
           });
           if (switchRes && switchRes.status === "ok") {
             showToast(autoContinue
-              ? `🔄 Переключаем на ${email}... Диалог и задача подхватятся сами!`
-              : `✅ Аккаунт ${email} выбран! Перезапускаем IDE...`);
-            btn.textContent = "Запуск IDE...";
+              ? t("toast_switching_auto", { email })
+              : t("toast_switching_manual", { email }));
+            btn.textContent = t("launching_ide_label");
 
             // Poll backend resume status every 1.5s up to 35s
             let attempts = 0;
@@ -3637,10 +4727,10 @@ async function fetchAccounts() {
               try {
                 const st = await apiCall("/api/antigravity/account/switch_status", "GET");
                 if (st && st.step) {
-                  if (st.step === "restarting_ide") btn.textContent = "Рестарт IDE...";
-                  else if (st.step === "waiting_cdp") btn.textContent = "Ждём IDE...";
-                  else if (st.step === "restoring_chat") btn.textContent = "Открываем чат...";
-                  else if (st.step === "continuing_task") btn.textContent = "Запускаем задачу...";
+                  if (st.step === "restarting_ide") btn.textContent = t("restarting_ide_label");
+                  else if (st.step === "waiting_cdp") btn.textContent = t("waiting_cdp_label");
+                  else if (st.step === "restoring_chat") btn.textContent = t("restoring_chat_label");
+                  else if (st.step === "continuing_task") btn.textContent = t("continuing_task_label");
 
                   if (!st.in_progress || attempts >= 24) {
                     clearInterval(pollTimer);
@@ -3648,8 +4738,8 @@ async function fetchAccounts() {
                     await fetchQuotaAndPlan(true);
                     if (currentConvId) await fetchChat(true);
                     showToast(st.step === "done"
-                      ? `✅ Профиль ${email} активен, работа продолжается!`
-                      : (st.message || `Готово: ${email}`));
+                      ? t("toast_profile_active", { email })
+                      : (st.message || t("done_email_fmt", { email })));
                   }
                 }
               } catch (pollErr) {
@@ -3660,13 +4750,13 @@ async function fetchAccounts() {
               }
             }, 1500);
           } else {
-            showToast(`Ошибка: ${switchRes?.message || "Не удалось переключить"}`);
-            btn.textContent = "Переключить";
+            showToast(t("toast_action_error", { err: switchRes?.message || t("switch_failed") }));
+            btn.textContent = t("switch_btn");
             btn.disabled = false;
           }
         } catch (e) {
-          showToast(`Ошибка сети: ${e.message}`);
-          btn.textContent = "Переключить";
+          showToast(t("toast_net_err", { err: e.message }));
+          btn.textContent = t("switch_btn");
           btn.disabled = false;
         }
       });
@@ -3676,22 +4766,22 @@ async function fetchAccounts() {
     container.querySelectorAll(".btn-delete-account[data-delete-email]").forEach(btn => {
       btn.addEventListener("click", async () => {
         const email = btn.getAttribute("data-delete-email");
-        if (!email || !confirm(`Удалить профиль ${email}?`)) return;
+        if (!email || !confirm(t("confirm_delete_profile", { email }))) return;
         haptic(20);
         try {
           const delRes = await apiCall("/api/antigravity/account/delete", "POST", { email });
           if (delRes && delRes.status === "ok") {
-            showToast(`🗑️ Профиль ${email} удален.`);
+            showToast(t("toast_profile_deleted", { email }));
             await fetchAccounts();
           }
         } catch (e) {
-          showToast(`Ошибка: ${e.message}`);
+          showToast(t("toast_action_error", { err: e.message }));
         }
       });
     });
 
   } catch (e) {
-    container.innerHTML = `<div style="font-size: 13px; color: #EF4444; padding: 8px;">Ошибка подключения к серверу</div>`;
+    container.innerHTML = `<div style="font-size: 13px; color: #EF4444; padding: 8px;">${escapeHtml(t("server_conn_err"))}</div>`;
   }
 }
 
@@ -3732,7 +4822,7 @@ async function fetchQuotaAndPlan(forceRefresh = false) {
       const elReset = document.getElementById("quotaGemini5hReset");
       const color = pct < 20 ? "#EF4444" : (pct < 50 ? "#F59E0B" : "#10B981");
       if (elPct) {
-        elPct.textContent = `${pct}% остаток`;
+        elPct.textContent = t("pct_remaining", { pct });
         elPct.style.color = color;
       }
       if (elBar) {
@@ -3753,7 +4843,7 @@ async function fetchQuotaAndPlan(forceRefresh = false) {
       const elReset = document.getElementById("quotaGeminiWeeklyReset");
       const color = pct < 20 ? "#EF4444" : (pct < 50 ? "#F59E0B" : "#10B981");
       if (elPct) {
-        elPct.textContent = `${pct}% остаток`;
+        elPct.textContent = t("pct_remaining", { pct });
         elPct.style.color = color;
       }
       if (elBar) {
@@ -3788,18 +4878,18 @@ async function fetchQuotaAndPlan(forceRefresh = false) {
 window.handleOAuthCodeReceived = async function(rawCode) {
   if (!rawCode) return;
   haptic(35);
-  showToast("🔑 Авторизация в Google подтверждена! Сохраняем аккаунт...");
+  showToast(t("toast_oauth_confirmed"));
   try {
     const res = await apiCall("/api/antigravity/account/code", "POST", { code: rawCode });
     if (res && res.status === "ok") {
-      showToast(`🎉 Аккаунт ${res.email} успешно добавлен в Antigravity!`);
+      showToast(t("toast_account_added", { email: res.email }));
       await fetchAccounts();
       await fetchQuotaAndPlan(true);
     } else {
-      showToast(`Ошибка авторизации: ${res?.message || "не удалось сохранить"}`);
+      showToast(t("toast_auth_err", { err: res?.message || t("save_failed") }));
     }
   } catch (e) {
-    showToast("Ошибка сохранения: " + e.message);
+    showToast(t("toast_save_err", { err: e.message }));
   }
 };
 
@@ -3827,7 +4917,7 @@ function initAccountManager() {
       try {
         const res = await apiCall("/api/antigravity/auth/url", "GET");
         if (res && res.url) {
-          showToast("🌐 Открываем Google OAuth во внешнем браузере...");
+          showToast(t("toast_oauth_browser"));
           // Google blocks embedded WebViews with 403 disallowed_useragent.
           // Open in native system browser (Chrome):
           if (window.AndroidBridge && typeof window.AndroidBridge.openInExternalBrowser === "function") {
@@ -3836,10 +4926,10 @@ function initAccountManager() {
             window.open(res.url, "_blank");
           }
         } else {
-          showToast("Не удалось получить OAuth URL");
+          showToast(t("toast_oauth_url_err"));
         }
       } catch (e) {
-        showToast("Ошибка: " + e.message);
+        showToast(t("toast_action_error", { err: e.message }));
       }
     });
   }
@@ -3852,12 +4942,12 @@ function initAccountManager() {
         btnOpenPc.disabled = true;
         const res = await apiCall("/api/antigravity/auth/open_on_pc", "POST", {});
         if (res && res.status === "ok") {
-          showToast("💻 Страница входа в Google открыта на ПК!");
+          showToast(t("toast_opened_pc_auth"));
         } else {
-          showToast(`Ошибка: ${res?.message || "не удалось открыть"}`);
+          showToast(t("toast_action_error", { err: res?.message || t("open_failed") }));
         }
       } catch (e) {
-        showToast("Ошибка: " + e.message);
+        showToast(t("toast_action_error", { err: e.message }));
       } finally {
         setTimeout(() => { btnOpenPc.disabled = false; }, 2500);
       }
@@ -3878,17 +4968,17 @@ function initAccountManager() {
     btnLaunchIde.addEventListener("click", async () => {
       haptic(25);
       btnLaunchIde.disabled = true;
-      showToast("🚀 Запускаем Antigravity IDE на ПК...");
+      showToast(t("toast_ide_launching"));
       try {
         const res = await apiCall("/api/antigravity/launch", "POST", {
           restart: false,
           conversation_id: currentConvId || ""
         });
-        showToast(res?.message || "✅ Antigravity запущен!");
+        showToast(res?.message || t("toast_ide_started"));
         await pollStatus();
         await fetchQuotaAndPlan(true);
       } catch (e) {
-        showToast("Ошибка запуска IDE: " + e.message);
+        showToast(t("toast_ide_launch_err", { err: e.message }));
       } finally {
         setTimeout(() => { btnLaunchIde.disabled = false; }, 2500);
       }
@@ -3898,20 +4988,20 @@ function initAccountManager() {
   const btnRestart = document.getElementById("btnRestartAntigravity");
   if (btnRestart) {
     btnRestart.addEventListener("click", async () => {
-      if (!confirm("Перезапустить процесс Antigravity на ПК? Диалог автоматически откроется заново.")) return;
+      if (!confirm(t("confirm_restart_ide"))) return;
       haptic(30);
       btnRestart.disabled = true;
-      showToast("🔄 Перезапускаем Antigravity IDE...");
+      showToast(t("toast_ide_restarting"));
       try {
         const res = await apiCall("/api/antigravity/launch", "POST", {
           restart: true,
           conversation_id: currentConvId || ""
         });
-        showToast(res?.message || "🔄 Перезапуск завершен!");
+        showToast(res?.message || t("toast_restart_done"));
         await pollStatus();
         await fetchQuotaAndPlan(true);
       } catch (e) {
-        showToast("Ошибка перезапуска: " + e.message);
+        showToast(t("toast_restart_err", { err: e.message }));
       } finally {
         setTimeout(() => { btnRestart.disabled = false; }, 3500);
       }
@@ -3947,18 +5037,18 @@ function initAccountManager() {
       try {
         const res = await apiCall("/api/antigravity/account/code", "POST", { code });
         if (res && res.status === "ok") {
-          showToast(`🎉 Аккаунт ${res.email} успешно добавлен!`);
+          showToast(t("toast_account_added", { email: res.email }));
           inputManual.value = "";
           manualBox.style.display = "none";
           await fetchAccounts();
           await fetchQuotaAndPlan(true);
         } else {
-          showToast(`Ошибка: ${res?.message || "Неверный код"}`);
+          showToast(t("toast_action_error", { err: res?.message || t("invalid_code") }));
         }
       } catch (e) {
-        showToast("Ошибка: " + e.message);
+        showToast(t("toast_action_error", { err: e.message }));
       } finally {
-        btnSubmitManual.textContent = "ОК";
+        btnSubmitManual.textContent = t("ok_btn");
         btnSubmitManual.disabled = false;
       }
     });
@@ -3984,10 +5074,10 @@ function initServerLogs() {
         output.textContent = res.lines.join("\n");
         output.scrollTop = output.scrollHeight;
       } else {
-        output.textContent = "Не удалось загрузить логи.";
+        output.textContent = t("logs_load_failed");
       }
     } catch (e) {
-      output.textContent = "Ошибка получения логов: " + e.message;
+      output.textContent = t("logs_load_err", { err: e.message });
     } finally {
       setTimeout(() => btnRefresh.classList.remove("spinning"), 400);
     }
@@ -4012,7 +5102,7 @@ function initScreenshotDownload() {
         }
       }
       if (!dataUrl || !isSafeImageDataUrl(dataUrl)) {
-        showToast("Не удалось получить снимок экрана");
+        showToast(t("toast_snapshot_fail"));
         return;
       }
       const link = document.createElement("a");
@@ -4021,9 +5111,9 @@ function initScreenshotDownload() {
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      showToast("📸 Скриншот сохранён");
+      showToast(t("toast_snapshot_saved"));
     } catch (e) {
-      showToast("Ошибка скачивания снимка: " + e.message);
+      showToast(t("toast_snapshot_dl_err", { err: e.message }));
     }
   });
 }
@@ -4037,9 +5127,9 @@ function initUrlPresets() {
       haptic(25);
       try {
         await triggerAction("open_url", { url });
-        showToast(`🌐 Открыто в Chrome: ${url}`);
+        showToast(t("toast_opened_chrome", { url }));
       } catch (e) {
-        showToast("Ошибка запуска URL");
+        showToast(t("toast_url_err"));
       }
     });
   });
@@ -4060,12 +5150,12 @@ function initFileUpload() {
     const file = e.target.files[0];
     if (!file) return;
     if (file.size > 25 * 1024 * 1024) {
-      showToast("Файл слишком велик (макс 25 МБ)");
+      showToast(t("toast_file_too_large"));
       fileInput.value = "";
       return;
     }
 
-    showToast(`📤 Загрузка файла: ${file.name}...`);
+    showToast(t("toast_uploading_file", { name: file.name }));
     const reader = new FileReader();
     reader.onload = async () => {
       try {
@@ -4075,18 +5165,18 @@ function initFileUpload() {
           data: reader.result
         });
         if (res && res.status === "ok") {
-          showToast(`✅ ${res.message || "Файл успешно сохранён на ПК!"}`);
+          showToast(res.message || t("toast_file_saved_pc"));
           fileInput.value = "";
           loadFsDirectory(currentFsPath);
         } else {
-          showToast("Ошибка сохранения файла: " + (res.message || ""));
+          showToast(t("toast_file_save_err", { err: res.message || "" }));
         }
       } catch (err) {
-        showToast("Сбой загрузки на ПК: " + err.message);
+        showToast(t("toast_upload_fail", { err: err.message }));
       }
     };
     reader.onerror = () => {
-      showToast("Ошибка чтения файла на телефоне");
+      showToast(t("toast_file_read_err"));
     };
     reader.readAsDataURL(file);
   });
@@ -4103,19 +5193,19 @@ function initClipboardSync() {
     btnToPhone.addEventListener("click", async () => {
       haptic(20);
       const text = clipBox.textContent;
-      if (!text || text === "(Буфер обмена ПК пуст)" || text.startsWith("Нажмите")) {
-        showToast("Буфер ПК пуст");
+      if (!text || text === t("pc_clip_empty") || text === t("clip_placeholder")) {
+        showToast(t("toast_pc_clip_empty"));
         return;
       }
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(text);
-          showToast("📋 Текст скопирован в буфер телефона!");
+          showToast(t("toast_copied_phone_clip"));
         } else {
-          showToast("Буфер недоступен в этом контексте");
+          showToast(t("toast_clip_unavailable"));
         }
       } catch (e) {
-        showToast("Не удалось скопировать на телефон");
+        showToast(t("toast_copy_phone_err"));
       }
     });
   }
@@ -4128,13 +5218,13 @@ function initClipboardSync() {
           const text = await navigator.clipboard.readText();
           if (text) {
             clipInput.value = text;
-            showToast("📋 Вставлено из телефона!");
+            showToast(t("toast_pasted_from_phone"));
           } else {
-            showToast("Буфер телефона пуст");
+            showToast(t("toast_phone_clip_empty"));
           }
         }
       } catch (e) {
-        showToast("Разрешите доступ к буферу в браузере");
+        showToast(t("toast_allow_clip_perm"));
       }
     });
   }
@@ -4156,7 +5246,7 @@ function updateDisksUI(disks) {
         fill.style.width = `${Math.min(d.percent, 100)}%`;
         fill.style.background = d.percent > 90 ? "#EF4444" : (d.percent > 75 ? "#F59E0B" : "var(--accent-primary)");
       }
-      if (detail) detail.textContent = `Свободно ${d.free_gb} из ${d.total_gb} ГБ`;
+      if (detail) detail.textContent = t("disk_free_fmt", { free: d.free_gb, total: d.total_gb });
     } else if (isD) {
       const cardD = document.getElementById("diskCardD");
       if (cardD) cardD.style.display = "block";
@@ -4168,7 +5258,7 @@ function updateDisksUI(disks) {
         fillD.style.width = `${Math.min(d.percent, 100)}%`;
         fillD.style.background = d.percent > 90 ? "#EF4444" : (d.percent > 75 ? "#F59E0B" : "var(--accent-primary)");
       }
-      if (detailD) detailD.textContent = `Свободно ${d.free_gb} из ${d.total_gb} ГБ`;
+      if (detailD) detailD.textContent = t("disk_free_fmt", { free: d.free_gb, total: d.total_gb });
     }
   });
 }
@@ -4189,7 +5279,7 @@ async function checkNetworkPing() {
       const ms = res.latency_ms;
       if (stat) stat.textContent = `${ms} ms`;
       if (status) {
-        status.textContent = ms < 50 ? "🟢 Отличный" : (ms < 120 ? "🟡 Нормальный" : "🔴 Высокий");
+        status.textContent = ms < 50 ? t("ping_excellent") : (ms < 120 ? t("ping_normal") : t("ping_high"));
       }
       if (fill) {
         fill.style.width = `${Math.min(ms, 100)}%`;
@@ -4203,6 +5293,7 @@ async function checkNetworkPing() {
 // Initializer
 window.addEventListener("DOMContentLoaded", () => {
   applyConnectionConfig();
+  initLanguageAndTheme();
   setupEvents();
   initCustomMacros();
   initCaffeineControls();
